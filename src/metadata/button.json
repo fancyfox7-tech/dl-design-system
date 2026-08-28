@@ -70,8 +70,8 @@
   },
 
   "accessibility": {
-    "focus_ring": "2px solid #111111 via box-shadow",
-    "min_contrast": "WCAG AA — white on #111111 (primary), #111111 on white (outline/ghost)",
+    "focus_ring": "2px solid #302B2B via box-shadow",
+    "min_contrast": "WCAG AA — white on #302B2B (primary), #302B2B on white (outline/ghost)",
     "reduced_motion": "Transitions disabled via prefers-reduced-motion"
   }
 }

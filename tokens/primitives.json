@@ -6,7 +6,7 @@
       "$description": "Pure white — base background"
     },
     "black": {
-      "$value": "#111111",
+      "$value": "#302B2B",
       "$type": "color",
       "$description": "Near-black — base text"
     },
@@ -41,7 +41,7 @@
       "$description": "Success — muted green"
     },
     "yellow-100": {
-      "$value": "#8B7A3F",
+      "$value": "#92711A",
       "$type": "color",
       "$description": "Warning — warm amber"
     },
@@ -81,7 +81,7 @@
     "md": { "$value": "0 4px 6px rgba(0,0,0,0.10)", "$type": "shadow", "$description": "Dropdowns" },
     "lg": { "$value": "0 10px 15px rgba(0,0,0,0.10)", "$type": "shadow", "$description": "Modals" },
     "card-hover": { "$value": "0 8px 30px rgba(0,0,0,0.12)", "$type": "shadow", "$description": "Card hover" },
-    "focus": { "$value": "0 0 0 2px #111111", "$type": "shadow", "$description": "Focus ring" }
+    "focus": { "$value": "0 0 0 2px #302B2B", "$type": "shadow", "$description": "Focus ring" }
   },
   "duration": {
     "fast": { "$value": "100ms", "$type": "duration", "$description": "Hover transitions" },

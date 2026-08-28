@@ -1,4 +1,7 @@
+import React from 'react';
 import Button from '../../src/components/primitives/Button';
+import MetadataPanel from '../MetadataPanel';
+import buttonMeta from '../../src/metadata/button.json';
 
 export default {
   title: 'Primitives/Button',
@@ -8,7 +11,7 @@ export default {
     docs: {
       description: {
         component:
-          'DL_ Button — pill-shaped only (999px radius). Three variants: Primary (solid fill), Outline (border only), Ghost (text + arrow). Terracotta accent on hover. Never square corners.',
+          'DL_ Button — pill-shaped only (999px radius). Three variants: Primary (solid fill), Outline (border only), Ghost (text + arrow). Terracotta accent on hover. Never square corners. See the Guidelines story below for full usage rules and anti-patterns.',
       },
     },
   },
@@ -67,6 +70,19 @@ export const GhostDefault = {
 
 export const GhostDisabled = {
   args: { variant: 'ghost', disabled: true, children: 'Download CV' },
+};
+
+// ── GUIDELINES ──
+export const Guidelines = {
+  render: () => <MetadataPanel meta={buttonMeta} />,
+  parameters: {
+    layout: 'padded',
+    docs: {
+      description: {
+        story: 'Rendered directly from src/metadata/button.json — the same schema AI agents read before generating this component. Edit that file, not this story, to change these rules.',
+      },
+    },
+  },
 };
 
 // ── ALL VARIANTS ──

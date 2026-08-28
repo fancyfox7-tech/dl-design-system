@@ -18,7 +18,7 @@ Run `npm run tokens:build` after editing any token file.
 ## Brand rules (non-negotiable)
 
 - **Only accent:** #A63D1F (terracotta). No other accent colors.
-- **All text:** #111111. Hierarchy via size and weight only, never color muting.
+- **All text:** #302B2B. Hierarchy via size and weight only, never color muting.
 - **Buttons:** Pill-shaped only (border-radius: 999px). Never square.
 - **No italic.** Ever.
 - **Sentence case** always. `DL_` is the only exception.

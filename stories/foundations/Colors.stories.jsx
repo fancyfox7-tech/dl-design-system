@@ -6,7 +6,7 @@ export default {
     layout: 'padded',
     docs: {
       description: {
-        component: 'DL_ color system. One accent (terracotta #A63D1F), one text color (#111111), hierarchy through size and weight only. Terracotta is punctuation — one per viewport, highest-signal element.',
+        component: 'DL_ color system. One accent (terracotta #A63D1F), one text color (#302B2B), hierarchy through size and weight only. Terracotta is punctuation — one per viewport, highest-signal element.',
       },
     },
   },
@@ -34,7 +34,7 @@ export const ColorSystem = {
   render: () => (
     <div style={{ fontFamily: '"Inter", sans-serif', maxWidth: '700px' }}>
       <Section title="Core">
-        <Swatch name="primitive/black" variable="--color-text-primary" hex="#111111" description="All body and heading text — never muted" />
+        <Swatch name="primitive/black" variable="--color-text-primary" hex="#302B2B" description="All body and heading text — never muted" />
         <Swatch name="primitive/white" variable="--color-bg-default" hex="#FFFFFF" description="Page background" />
         <Swatch name="primitive/gray-100" variable="--color-surface-default" hex="#F5F5F5" description="Card and section backgrounds" />
         <Swatch name="primitive/border-default" variable="--color-border-default" hex="#E5E5E5" description="Dividers, card borders" />
