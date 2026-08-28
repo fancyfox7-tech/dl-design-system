@@ -10,12 +10,7 @@
  * @component
  */
 import React from 'react';
-
-const Tag = ({ children }) => (
-  <span className="rounded-tag border border-border px-[var(--space-4)] py-[var(--space-1)] font-mono text-sm text-text">
-    [{children}_]
-  </span>
-);
+import Tag from '../primitives/Tag';
 
 /**
  * @param {Object} props

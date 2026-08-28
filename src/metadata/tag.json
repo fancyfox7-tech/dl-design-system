@@ -1,0 +1,52 @@
+{
+  "id": "tag",
+  "name": "Tag",
+  "description": "Small pill label, outline only, always shown as [Label_] in Fira Code. Used inside cards as a static category label, or standalone as a clickable filter when href is provided.",
+  "category": "primitives",
+  "path": "src/components/primitives/Tag.jsx",
+  "storybook": "stories/primitives/Tag.stories.jsx",
+
+  "props": {
+    "children": {
+      "type": "string",
+      "required": true,
+      "description": "Label text. Automatically wrapped as [label_] — do not pass brackets yourself."
+    },
+    "href": {
+      "type": "string",
+      "description": "If provided, renders as a clickable anchor (e.g. category filter). Omit for a static label."
+    }
+  },
+
+  "states": {
+    "default": "Border-default outline, black text",
+    "hover": "Only applies when href is set — border and text both go terracotta-100",
+    "focus": "2px focus ring via box-shadow — only reachable when href is set"
+  },
+
+  "tokens_used": [
+    "color.text.primary",
+    "color.border.default",
+    "color.accent.default",
+    "radius.tag",
+    "space.4",
+    "space.1"
+  ],
+
+  "anti_patterns": [
+    "Never fill the background — Tag is outline only, never solid",
+    "Never pass your own brackets in children — the component adds [ ] and _ automatically",
+    "Never make a Tag interactive (href) when it's rendered inside CaseStudyCard — the whole card is already one link",
+    "Never use terracotta on a static (non-href) Tag — that color is reserved for the hover state of interactive tags"
+  ],
+
+  "usage_guidelines": {
+    "static": "Category labels inside cards (CaseStudyCard, InfoCard, ArticleCard) — no href, not interactive.",
+    "interactive": "Standalone filter/category links (e.g. an Articles filter row) — pass href, gets real hover + focus states."
+  },
+
+  "accessibility": {
+    "focus_ring": "2px solid #302B2B via box-shadow, only when rendered as a link",
+    "reduced_motion": "Color transition disabled via prefers-reduced-motion (global reset)"
+  }
+}
