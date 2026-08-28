@@ -1,0 +1,45 @@
+{
+  "id": "footer",
+  "name": "Footer",
+  "description": "Minimal site footer with mark and tagline. DL_ mark + year on the left, \"I simplify complexity for people.\" on the right, with \"for people.\" in terracotta as the brand signature.",
+  "category": "layout",
+  "path": "src/components/layout/Footer.jsx",
+  "storybook": "stories/layout/Footer.stories.jsx",
+
+  "props": {
+    "year": {
+      "type": "number",
+      "default": "current year",
+      "description": "Copyright year shown next to the DL_ mark."
+    }
+  },
+
+  "states": {
+    "default": "Only state — footer has no interactive elements"
+  },
+
+  "tokens_used": [
+    "color.text.primary",
+    "color.accent.default",
+    "color.border.default",
+    "color.bg.default",
+    "spacing.stack.lg",
+    "spacing.stack.md"
+  ],
+
+  "anti_patterns": [
+    "Never drop \"for people.\" from terracotta — it's the one guaranteed accent per page footer",
+    "Never vary footer layout between pages — mark left, tagline right, always",
+    "Never add extra links or columns — this footer is intentionally minimal"
+  ],
+
+  "usage_guidelines": {
+    "placement": "Full-width at the bottom of every page. Consistent across the whole site."
+  },
+
+  "accessibility": {
+    "landmark": "Rendered as a <footer> element",
+    "min_contrast": "WCAG AA — #302B2B text and #A63D1F accent text both pass on white",
+    "reduced_motion": "No motion in this component"
+  }
+}

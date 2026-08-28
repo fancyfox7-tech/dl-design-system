@@ -1,0 +1,55 @@
+{
+  "id": "nav",
+  "name": "Nav",
+  "description": "Top navigation bar. DL_ mark on the left, page links centered, Download CV button on the right. Sticky at page top across all pages.",
+  "category": "layout",
+  "path": "src/components/layout/Nav.jsx",
+  "storybook": "stories/layout/Nav.stories.jsx",
+
+  "props": {
+    "activeLink": {
+      "type": "enum",
+      "values": ["Work", "Process", "About", "Articles", "Contact"],
+      "default": "Work",
+      "description": "Which link represents the current page — shown in terracotta-100."
+    },
+    "cvHref": {
+      "type": "string",
+      "default": "#",
+      "description": "Link target for the Download CV button."
+    }
+  },
+
+  "states": {
+    "default": "Active link in terracotta-100, all others black",
+    "hover": "Hovered link (if not active) turns terracotta-140 — active link keeps terracotta-100",
+    "focus": "2px focus ring via box-shadow on links and the CV button"
+  },
+
+  "tokens_used": [
+    "color.text.primary",
+    "color.accent.default",
+    "color.accent.hover",
+    "color.bg.default",
+    "space.4",
+    "space.8"
+  ],
+
+  "anti_patterns": [
+    "Never show two links in terracotta at once — only the active link",
+    "Never make the DL_ mark a different font from Fira Code",
+    "Never use italic on nav links",
+    "Never wrap nav links to a second row — trim links before that happens"
+  ],
+
+  "usage_guidelines": {
+    "placement": "Full-width at the top of every page. Sticky on scroll.",
+    "activeLink": "Set to whichever page is currently rendered so the visitor has a location cue."
+  },
+
+  "accessibility": {
+    "focus_ring": "2px solid #302B2B via box-shadow on links and CTA",
+    "landmark": "Rendered as a <nav> element",
+    "reduced_motion": "Link color transitions disabled via prefers-reduced-motion (global reset)"
+  }
+}

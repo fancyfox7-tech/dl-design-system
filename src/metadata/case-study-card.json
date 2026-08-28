@@ -1,0 +1,74 @@
+{
+  "id": "case-study-card",
+  "name": "CaseStudyCard",
+  "description": "White card, border + rounded corners, for a single case study in the work grid. Image grayscale by default, goes full color on hover along with a card shadow and terracotta bottom border.",
+  "category": "cards",
+  "path": "src/components/cards/CaseStudyCard.jsx",
+  "storybook": "stories/cards/CaseStudyCard.stories.jsx",
+
+  "props": {
+    "index": {
+      "type": "string",
+      "description": "Two-digit case study index, e.g. '01'. Optional — omit to hide."
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "description": "Format: 'Project title · Context'."
+    },
+    "summary": {
+      "type": "string",
+      "description": "One-line description of the core problem and approach."
+    },
+    "tags": {
+      "type": "array",
+      "description": "Short category tags, rendered as [Tag_] pills. Keep to 2-3."
+    },
+    "image": {
+      "type": "string",
+      "description": "Cover image URL. Falls back to a surface-colored placeholder when omitted."
+    },
+    "href": {
+      "type": "string",
+      "default": "#",
+      "description": "Link to the full case study. The whole card is one link."
+    }
+  },
+
+  "states": {
+    "default": "Image grayscale, no shadow, transparent bottom border",
+    "hover": "Image full color, card-hover shadow, terracotta-100 bottom border (3px)",
+    "focus": "2px focus ring via box-shadow on the whole card"
+  },
+
+  "tokens_used": [
+    "color.text.primary",
+    "color.border.default",
+    "color.border.hover",
+    "color.surface.default",
+    "color.bg.default",
+    "radius.card",
+    "radius.tag",
+    "elevation.card-hover",
+    "spacing.stack.md",
+    "spacing.stack.xs"
+  ],
+
+  "anti_patterns": [
+    "Never show the terracotta bottom border in the default (non-hover) state",
+    "Never nest another link, button, or interactive element inside the card — the whole card is one link",
+    "Never skip the grayscale-to-color hover transition on the image",
+    "Never use square corners — radius.card (16px) only"
+  ],
+
+  "usage_guidelines": {
+    "placement": "Used in the WorkGrid section, one per case study, in index order.",
+    "tags": "Keep to short, high-signal labels — this is a summary card, not a full write-up."
+  },
+
+  "accessibility": {
+    "focus_ring": "2px solid #302B2B via box-shadow on the card link",
+    "image_alt": "Decorative — alt=\"\" since the title text already conveys the project name",
+    "reduced_motion": "Grayscale/shadow transitions disabled via prefers-reduced-motion (global reset)"
+  }
+}
