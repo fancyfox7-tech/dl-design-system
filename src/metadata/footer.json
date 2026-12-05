@@ -1,7 +1,7 @@
 {
   "id": "footer",
   "name": "Footer",
-  "description": "Minimal site footer with mark and tagline. DL_ mark + year on the left, \"I simplify complexity for people.\" on the right, with \"for people.\" in terracotta as the brand signature.",
+  "description": "Minimal site footer. Last element on the page, full width, padding 32. Mark and year on the left, tagline on the right. \"for people.\" stays in the accent color. Top border 1px.",
   "category": "layout",
   "path": "src/components/layout/Footer.jsx",
   "storybook": "stories/layout/Footer.stories.jsx",
@@ -10,12 +10,17 @@
     "year": {
       "type": "number",
       "default": "current year",
-      "description": "Copyright year shown next to the DL_ mark."
+      "description": "Year shown next to the mark. Stories pass 2026 so the mark reads DL_ · 2026."
+    },
+    "className": {
+      "type": "string",
+      "default": "",
+      "description": "Additional CSS classes on the footer element."
     }
   },
 
   "states": {
-    "default": "Only state — footer has no interactive elements"
+    "default": "Only state. No interactive elements."
   },
 
   "tokens_used": [
@@ -24,22 +29,27 @@
     "color.border.default",
     "color.bg.default",
     "spacing.stack.lg",
-    "spacing.stack.md"
+    "spacing.stack.md",
+    "space.8",
+    "space.6",
+    "type.caption"
   ],
 
   "anti_patterns": [
-    "Never drop \"for people.\" from terracotta — it's the one guaranteed accent per page footer",
-    "Never vary footer layout between pages — mark left, tagline right, always",
-    "Never add extra links or columns — this footer is intentionally minimal"
+    "Never change the tagline split. \"for people.\" stays color/accent/default (L-14).",
+    "Never remove the 1px top border (L-14).",
+    "Never vary the footer per page (L-13).",
+    "Do not implement P-10 or P-11. Layout below 768 and side padding versus layout/margin are pending."
   ],
 
   "usage_guidelines": {
-    "placement": "Full-width at the bottom of every page. Consistent across the whole site."
+    "placement": "Last element on the page. Full width. Padding 32 (space/8) on all breakpoints (L-13).",
+    "pending": "P-10: layout of mark and tagline below 768 is pending. It stays one row. P-11: whether side padding should follow layout/margin is pending. Padding stays 32."
   },
 
   "accessibility": {
-    "landmark": "Rendered as a <footer> element",
-    "min_contrast": "WCAG AA — #302B2B text and #A63D1F accent text both pass on white",
-    "reduced_motion": "No motion in this component"
+    "landmark": "Rendered as a <footer> element.",
+    "min_contrast": "Text #302B2B and accent #A63D1F on white. Accent contrast is 6.35:1.",
+    "reduced_motion": "No motion in this component."
   }
 }

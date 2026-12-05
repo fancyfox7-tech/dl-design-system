@@ -28,6 +28,10 @@
       "hover": { "$value": "{primitive.terracotta-140}", "$type": "color", "$description": "Hover — darker" },
       "pressed": { "$value": "{primitive.terracotta-60}", "$type": "color", "$description": "Pressed — lighter rebound" }
     },
+    "status": {
+      "live": { "$value": "{primitive.green-live}", "$type": "color", "$description": "color/status/live. Status ring. Alias of primitive/green-live" },
+      "live-core": { "$value": "{primitive.green-500}", "$type": "color", "$description": "color/status/live-core. Status dot. Alias of primitive/green-500" }
+    },
     "feedback": {
       "success": { "$value": "{primitive.green-100}", "$type": "color", "$description": "Confirmation" },
       "success-bg": { "$value": "rgba(45,106,79,0.08)", "$type": "color", "$description": "Success background" },

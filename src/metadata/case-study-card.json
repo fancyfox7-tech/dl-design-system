@@ -1,12 +1,18 @@
 {
   "id": "case-study-card",
   "name": "CaseStudyCard",
-  "description": "White card, border + rounded corners, for a single case study in the work grid. Image grayscale by default, goes full color on hover along with a card shadow and terracotta bottom border.",
+  "description": "Case study card. Layout vertical (default) or horizontal. White background, 1px border, radius 16. Vertical image is 260 tall. Horizontal is 200 tall with a 200-wide image on the left.",
   "category": "cards",
   "path": "src/components/cards/CaseStudyCard.jsx",
   "storybook": "stories/cards/CaseStudyCard.stories.jsx",
 
   "props": {
+    "layout": {
+      "type": "enum",
+      "values": ["vertical", "horizontal"],
+      "default": "vertical",
+      "description": "Figma Layout. Vertical stacks image then content. Horizontal is a 200px row: image 200 wide, content flex-1 min-w-0."
+    },
     "index": {
       "type": "string",
       "description": "Two-digit case study index, e.g. '01'. Optional — omit to hide."
@@ -22,7 +28,7 @@
     },
     "tags": {
       "type": "array",
-      "description": "Short category tags, rendered as [Tag_] pills. Keep to 2-3."
+      "description": "Short category tags, rendered with Tag. Keep to 2-3."
     },
     "image": {
       "type": "string",
@@ -32,13 +38,18 @@
       "type": "string",
       "default": "#",
       "description": "Link to the full case study. The whole card is one link."
+    },
+    "className": {
+      "type": "string",
+      "default": "",
+      "description": "Additional CSS classes on the card link."
     }
   },
 
   "states": {
-    "default": "Image grayscale, no shadow, transparent bottom border",
-    "hover": "Image full color, card-hover shadow, terracotta-100 bottom border (3px)",
-    "focus": "2px focus ring via box-shadow on the whole card"
+    "default": "Image grayscale, no shadow. Vertical keeps a transparent 3px bottom edge.",
+    "hover": "Image full color and card-hover shadow. Vertical also shows a 3px bottom border in color/border/hover. Horizontal stays 200 tall and does not add that 3px edge.",
+    "focus": "Same visual treatment as hover, plus the 2px focus ring."
   },
 
   "tokens_used": [
@@ -51,24 +62,30 @@
     "radius.tag.default",
     "elevation.card-hover",
     "spacing.stack.md",
-    "spacing.stack.xs"
+    "spacing.stack.xs",
+    "space.2",
+    "space.6",
+    "space.10"
   ],
 
   "anti_patterns": [
-    "Never show the terracotta bottom border in the default (non-hover) state",
-    "Never nest another link, button, or interactive element inside the card — the whole card is one link",
-    "Never skip the grayscale-to-color hover transition on the image",
-    "Never use square corners — radius.card.default (16px) only"
+    "Never show the terracotta bottom border in the vertical default state.",
+    "Never add the 3px bottom border to horizontal. The hover frame stays 200 tall.",
+    "Never nest another link or button inside the card. The whole card is one link.",
+    "Never skip the grayscale-to-color hover transition on the image.",
+    "Never use square corners. Radius is radius/card/default (16px).",
+    "Never invent a 375 layout. Figma draws Vertical at 480 and Horizontal at 440. No 375 variant exists."
   ],
 
   "usage_guidelines": {
-    "placement": "Used in the WorkGrid section, one per case study, in index order.",
-    "tags": "Keep to short, high-signal labels — this is a summary card, not a full write-up."
+    "placement": "One card per case study. Width comes from the parent. The card is w-full.",
+    "layout": "Use vertical by default. Use horizontal only where the 200px row fits. There is no mobile variant.",
+    "tags": "Keep labels short. This is a summary card."
   },
 
   "accessibility": {
-    "focus_ring": "2px solid #302B2B via box-shadow on the card link",
-    "image_alt": "Decorative — alt=\"\" since the title text already conveys the project name",
-    "reduced_motion": "Grayscale/shadow transitions disabled via prefers-reduced-motion (global reset)"
+    "focus_ring": "2px ring on the card link. Focus-visible uses the same shadow and image treatment as hover.",
+    "image_alt": "Decorative. alt is empty because the title names the project.",
+    "reduced_motion": "Grayscale and shadow transitions follow the global prefers-reduced-motion reset."
   }
 }

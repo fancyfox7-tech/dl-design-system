@@ -1,0 +1,18 @@
+{
+  "motion": {
+    "duration": {
+      "pulse": {
+        "$value": "1000ms",
+        "$type": "duration",
+        "$description": "motion/duration/pulse"
+      }
+    },
+    "easing": {
+      "pulse": {
+        "$value": [0, 0, 0.2, 1],
+        "$type": "cubicBezier",
+        "$description": "motion/easing/pulse"
+      }
+    }
+  }
+}

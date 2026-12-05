@@ -79,6 +79,61 @@ export const Grid = {
   ),
 };
 
+const placeholder = {
+  index: '01',
+  title: 'Project title · Context',
+  summary: 'One-line project summary.',
+  tags: ['Tag_'],
+};
+
+function atWidth(width) {
+  return function Render(args) {
+    return (
+      <div style={{ width }}>
+        <CaseStudyCard {...args} />
+      </div>
+    );
+  };
+}
+
+export const Vertical375 = {
+  args: { ...placeholder },
+  parameters: { viewport: { defaultViewport: 'dl375' }, layout: 'fullscreen' },
+  render: atWidth(327),
+};
+
+export const Vertical768 = {
+  args: { ...placeholder },
+  parameters: { viewport: { defaultViewport: 'dl768' }, layout: 'fullscreen' },
+  render: atWidth(688),
+};
+
+export const Vertical1280 = {
+  args: { ...placeholder },
+  parameters: { viewport: { defaultViewport: 'dl1280' }, layout: 'fullscreen' },
+  render: atWidth(480),
+};
+
+export const Horizontal768 = {
+  args: { ...placeholder, layout: 'horizontal' },
+  parameters: {
+    viewport: { defaultViewport: 'dl768' },
+    layout: 'fullscreen',
+    docs: { description: { story: 'Figma Horizontal is drawn at 440. No 375 variant.' } },
+  },
+  render: atWidth(440),
+};
+
+export const Horizontal1280 = {
+  args: { ...placeholder, layout: 'horizontal' },
+  parameters: {
+    viewport: { defaultViewport: 'dl1280' },
+    layout: 'fullscreen',
+    docs: { description: { story: 'Figma Horizontal is drawn at 440. No 375 variant.' } },
+  },
+  render: atWidth(440),
+};
+
 export const Guidelines = {
   render: () => <MetadataPanel meta={caseStudyCardMeta} />,
   parameters: {

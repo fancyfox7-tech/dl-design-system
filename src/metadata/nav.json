@@ -1,7 +1,7 @@
 {
   "id": "nav",
   "name": "Nav",
-  "description": "Top navigation bar, 68px tall. DL_ mark on the left, page links centered, Download CV button on the right. Sits at the top of the page and scrolls with the content.",
+  "description": "Sticky site header, 68px tall, top 0, above page content. Mark text is exactly [DL_]. Desktop (1280+): links inline and centered, Status, Download CV. Below 1280: Menu opens an overlay panel under the bar. No hide-on-scroll, no blur, no translucency. Background is color/bg/default.",
   "category": "layout",
   "path": "src/components/layout/Nav.jsx",
   "storybook": "stories/layout/Nav.stories.jsx",
@@ -11,45 +11,91 @@
       "type": "enum",
       "values": ["Work", "Process", "About", "Articles", "Contact"],
       "default": "Work",
-      "description": "Which link represents the current page — shown in terracotta-100."
+      "description": "Which link represents the current page. Color color/accent/default. Other links stay color/text/primary."
     },
     "cvHref": {
       "type": "string",
       "default": "#",
       "description": "Link target for the Download CV button."
+    },
+    "showStatus": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show Open to Work. Shown in the Desktop and Tablet bars and in the Mobile open panel. No effect in the Mobile bar."
+    },
+    "open": {
+      "type": "boolean",
+      "description": "Controlled menu open state. Omit to use uncontrolled state."
+    },
+    "defaultOpen": {
+      "type": "boolean",
+      "default": false,
+      "description": "Uncontrolled initial open state. Used to render Tablet open and Mobile open."
+    },
+    "onOpenChange": {
+      "type": "function",
+      "description": "Called with the next open state."
+    },
+    "className": {
+      "type": "string",
+      "default": "",
+      "description": "Additional CSS classes on the nav element."
     }
   },
 
   "states": {
-    "default": "Active link in terracotta-100, all others black",
-    "hover": "Hovered link (if not active) turns terracotta-140 — active link keeps terracotta-100",
-    "focus": "2px focus ring via box-shadow on links and the CV button"
+    "default": "Closed bar. Active link in color/accent/default, other links in color/text/primary.",
+    "hover": "Desktop only. Hovered non-active link uses color/accent/hover. Active link stays color/accent/default. Tablet and Mobile hover variants are pending (P-09).",
+    "open": "Below 1280. Panel overlays page content directly under the 68px bar. Scroll locked. Focus moves to the first panel link.",
+    "focus": "2px focus ring on links and buttons. Focus is trapped in the panel and the Close button while open, and returns to Menu on close."
   },
 
   "tokens_used": [
+    "layout.margin",
+    "space.2",
+    "space.4",
+    "space.6",
+    "space.8",
+    "color.bg.default",
+    "color.bg.inverse",
     "color.text.primary",
     "color.accent.default",
     "color.accent.hover",
-    "color.bg.default",
-    "space.4",
-    "space.8"
+    "color.border.default",
+    "color.status.live",
+    "color.status.live-core",
+    "color.feedback.success",
+    "motion.duration.pulse",
+    "motion.easing.pulse",
+    "type.mark",
+    "type.label"
   ],
 
   "anti_patterns": [
-    "Never show two links in terracotta at once — only the active link",
-    "Never make the DL_ mark a different font from Fira Code",
-    "Never use italic on nav links",
-    "Never wrap nav links to a second row — trim links before that happens"
+    "Never recolor links. Active is color/accent/default, others are color/text/primary (L-08).",
+    "Never remove the 1px bottom stroke (L-09).",
+    "Never show inline links in the bar below 1280 (L-11).",
+    "Never add a drop shadow glow on Status, and never recolor the ring, core, or text (L-22).",
+    "Never push page content down and never use a full-screen menu (L-24).",
+    "Never animate menu open or close until P-14 is decided (L-32).",
+    "Never hide on scroll or on idle. Never add blur or translucency. Background stays color/bg/default (L-34).",
+    "Never change the mark text from [DL_] (L-20)."
   ],
 
   "usage_guidelines": {
-    "placement": "Full-width at the top of every page. Height is 68px. Scrolls with the page.",
-    "activeLink": "Set to whichever page is currently rendered so the visitor has a location cue."
+    "placement": "Full-width sticky header. position sticky, top 0, z-index above the page. Always visible while scrolling.",
+    "activeLink": "Set to the current page.",
+    "menu": "Breakpoint comes from the viewport. Do not pass a breakpoint prop. Download CV in Mobile open is full width.",
+    "status": "Mobile open status is position absolute, top 19px, right layout/margin. That 19px value is an open question (Des wrote 24)."
   },
 
   "accessibility": {
-    "focus_ring": "2px solid #302B2B via box-shadow on links and CTA",
-    "landmark": "Rendered as a <nav> element",
-    "reduced_motion": "Link color transitions disabled via prefers-reduced-motion (global reset)"
+    "landmark": "Rendered as <nav aria-label=\"Main\">. Active link sets aria-current=\"page\".",
+    "menu_button": "aria-expanded is true while open. aria-controls is the panel id (L-29).",
+    "focus_ring": "2px ring, offset 2, color text, on links and buttons.",
+    "focus_trap": "On open, focus moves to the first panel link. Tab is trapped across panel links, the Mobile open Download CV link, and the Close button. On close, focus returns to Menu (L-28).",
+    "status": "Label text is Open to Work, not color alone. The dot is aria-hidden.",
+    "scroll": "document.body overflow is hidden while the menu is open and restored on close (L-26).",
+    "reduced_motion": "Status pulse animation is none under prefers-reduced-motion. Menu open and close have no animation (L-21, L-32, L-33)."
   }
 }

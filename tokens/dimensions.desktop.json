@@ -1,0 +1,46 @@
+{
+  "layout": {
+    "breakpoint": {
+      "desktop": {
+        "$value": "1280px",
+        "$type": "dimension",
+        "$description": "layout/breakpoint. Desktop min width. Desktop 1280 and up"
+      }
+    },
+    "columns": {
+      "desktop": {
+        "$value": "12",
+        "$type": "number",
+        "$description": "layout/columns. Unitless. Desktop"
+      }
+    },
+    "gutter": {
+      "desktop": {
+        "$value": "{space.6}",
+        "$type": "dimension",
+        "$description": "layout/gutter. Alias of space/6"
+      }
+    },
+    "margin": {
+      "desktop": {
+        "$value": "{space.16}",
+        "$type": "dimension",
+        "$description": "layout/margin. Alias of space/16"
+      }
+    },
+    "container-max": {
+      "desktop": {
+        "$value": "1152px",
+        "$type": "dimension",
+        "$description": "layout/container-max. Desktop container width, centered"
+      }
+    },
+    "section-spacing": {
+      "desktop": {
+        "$value": "{space.20}",
+        "$type": "dimension",
+        "$description": "layout/section-spacing. Alias of space/20"
+      }
+    }
+  }
+}

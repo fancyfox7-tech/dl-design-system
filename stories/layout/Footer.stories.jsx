@@ -31,6 +31,21 @@ export const FixedYear = {
   args: { year: 2026 },
 };
 
+export const Desktop1280 = {
+  args: { year: 2026 },
+  parameters: { viewport: { defaultViewport: 'dl1280' } },
+};
+
+export const Tablet768 = {
+  args: { year: 2026 },
+  parameters: { viewport: { defaultViewport: 'dl768' } },
+};
+
+export const Mobile375 = {
+  args: { year: 2026 },
+  parameters: { viewport: { defaultViewport: 'dl375' } },
+};
+
 export const Guidelines = {
   render: () => <MetadataPanel meta={footerMeta} />,
   parameters: {

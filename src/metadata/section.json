@@ -1,0 +1,56 @@
+{
+  "id": "section",
+  "name": "Section",
+  "description": "Layout wrapper for the Dimensions rules. Not a Figma component. Applies page margin, the column grid, the desktop container max, and spacing between consecutive sections. No background, border, or extra padding.",
+  "category": "layout",
+  "path": "src/components/layout/Section.jsx",
+  "storybook": "stories/layout/Section.stories.jsx",
+
+  "props": {
+    "as": {
+      "type": "string",
+      "default": "section",
+      "description": "Element to render. Use div when the section has no heading."
+    },
+    "className": {
+      "type": "string",
+      "default": "",
+      "description": "Additional CSS classes."
+    },
+    "children": {
+      "type": "node",
+      "description": "Grid children. Place them with col-span utilities. The component sets no column spans."
+    }
+  },
+
+  "states": {
+    "default": "Only state. Mobile: margin 24, 4 columns, gutter 16, fluid. Tablet: margin 40, 8 columns, gutter 24, fluid. Desktop: max-width 1152 centered, 12 columns, gutter 24, margin auto."
+  },
+
+  "tokens_used": [
+    "layout.margin",
+    "layout.columns",
+    "layout.gutter",
+    "layout.container-max",
+    "layout.section-spacing",
+    "layout.breakpoint"
+  ],
+
+  "anti_patterns": [
+    "Never set max-width: 0. container-max 0 means fluid (L-18).",
+    "Never hardcode 24, 40, 64, 16, 48, 64, or 80 where layout/* or space/* tokens exist.",
+    "Never add a background, border, or padding that is not in the layout rules.",
+    "Never invent a row gap. Figma does not specify one."
+  ],
+
+  "usage_guidelines": {
+    "placement": "Wrap a region of the page. Consecutive Section elements space themselves with layout/section-spacing (48 / 64 / 80).",
+    "columns": "Children choose their span. Example: col-span-4 desktop:col-span-6.",
+    "heading": "Default element is section. Pass as=\"div\" when there is no heading."
+  },
+
+  "accessibility": {
+    "landmark": "Renders <section> by default. No role override.",
+    "reduced_motion": "No motion in this component."
+  }
+}

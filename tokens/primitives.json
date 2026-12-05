@@ -40,6 +40,16 @@
       "$type": "color",
       "$description": "Success — muted green"
     },
+    "green-live": {
+      "$value": "#4ADE80",
+      "$type": "color",
+      "$description": "primitive/green-live. Status ring"
+    },
+    "green-500": {
+      "$value": "#22C55E",
+      "$type": "color",
+      "$description": "primitive/green-500. Status dot core"
+    },
     "yellow-100": {
       "$value": "#92711A",
       "$type": "color",

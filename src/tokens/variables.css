@@ -3,6 +3,17 @@
  */
 
 :root {
+  --layout-breakpoint-desktop: 1280px; /** layout/breakpoint. Desktop min width. Desktop 1280 and up */
+  --layout-breakpoint-mobile: 375px; /** layout/breakpoint. Mobile min width. Mobile 375 to 767 */
+  --layout-breakpoint-tablet: 768px; /** layout/breakpoint. Tablet min width. Tablet 768 to 1279 */
+  --layout-columns-desktop: 12; /** layout/columns. Unitless. Desktop */
+  --layout-columns-mobile: 4; /** layout/columns. Unitless. Mobile */
+  --layout-columns-tablet: 8; /** layout/columns. Unitless. Tablet */
+  --layout-container-max-desktop: 1152px; /** layout/container-max. Desktop container width, centered */
+  --layout-container-max-mobile: 0px; /** layout/container-max. 0 means fluid, never a width */
+  --layout-container-max-tablet: 0px; /** layout/container-max. 0 means fluid, never a width */
+  --motion-duration-pulse: 1000ms; /** motion/duration/pulse */
+  --motion-easing-pulse: cubic-bezier(0, 0, 0.2, 1); /** motion/easing/pulse */
   --primitive-white: #ffffff; /** Pure white — base background */
   --primitive-black: #302b2b; /** Near-black — base text */
   --primitive-terracotta-60: #c4633d; /** Terracotta light — pressed state rebound */
@@ -11,6 +22,8 @@
   --primitive-gray-100: #f5f5f5; /** Light surface — card and section backgrounds */
   --primitive-border-default: #e5e5e5; /** Subtle border — visual equivalent of rgba(0,0,0,0.1) */
   --primitive-green-100: #2d6a4f; /** Success — muted green */
+  --primitive-green-live: #4ade80; /** primitive/green-live. Status ring */
+  --primitive-green-500: #22c55e; /** primitive/green-500. Status dot core */
   --primitive-yellow-100: #92711a; /** Warning — warm amber */
   --primitive-red-100: #8b1a1a; /** Error — distinct from terracotta */
   --primitive-blue-100: #2d4a7a; /** Info — calm blue */
@@ -119,6 +132,15 @@
   --type-heading-fira-font-size: 48px; /** type/heading-fira */
   --type-heading-fira-line-height: 115%; /** type/heading-fira */
   --type-heading-fira-letter-spacing: -0.01em; /** type/heading-fira */
+  --layout-gutter-desktop: var(--space-6); /** layout/gutter. Alias of space/6 */
+  --layout-gutter-mobile: var(--space-4); /** layout/gutter. Alias of space/4 */
+  --layout-gutter-tablet: var(--space-6); /** layout/gutter. Alias of space/6 */
+  --layout-margin-desktop: var(--space-16); /** layout/margin. Alias of space/16 */
+  --layout-margin-mobile: var(--space-6); /** layout/margin. Alias of space/6 */
+  --layout-margin-tablet: var(--space-10); /** layout/margin. Alias of space/10 */
+  --layout-section-spacing-desktop: var(--space-20); /** layout/section-spacing. Alias of space/20 */
+  --layout-section-spacing-mobile: var(--space-12); /** layout/section-spacing. Alias of space/12 */
+  --layout-section-spacing-tablet: var(--space-16); /** layout/section-spacing. Alias of space/16 */
   --radius-button-default: var(--radius-full); /** Pill buttons — locked */
   --radius-card-default: var(--radius-lg); /** Card corners */
   --radius-tag-default: var(--radius-full); /** Tag pills */
@@ -138,6 +160,8 @@
   --color-accent-default: var(--primitive-terracotta-100); /** Primary accent — one per viewport */
   --color-accent-hover: var(--primitive-terracotta-140); /** Hover — darker */
   --color-accent-pressed: var(--primitive-terracotta-60); /** Pressed — lighter rebound */
+  --color-status-live: var(--primitive-green-live); /** color/status/live. Status ring. Alias of primitive/green-live */
+  --color-status-live-core: var(--primitive-green-500); /** color/status/live-core. Status dot. Alias of primitive/green-500 */
   --color-feedback-success: var(--primitive-green-100); /** Confirmation */
   --color-feedback-warning: var(--primitive-yellow-100); /** Caution */
   --color-feedback-error: var(--primitive-red-100); /** Error */
@@ -163,4 +187,31 @@
   --radius-card: var(--radius-card-default); /** Alias of radius/card/default */
   --radius-tag: var(--radius-tag-default); /** Alias of radius/tag/default */
   --radius-input: var(--radius-input-default); /** Alias of radius/input/default */
+  --layout-breakpoint: var(--layout-breakpoint-mobile); /** layout/breakpoint. Mobile default */
+  --layout-columns: var(--layout-columns-mobile); /** layout/columns. Mobile default */
+  --layout-gutter: var(--layout-gutter-mobile); /** layout/gutter. Mobile default */
+  --layout-margin: var(--layout-margin-mobile); /** layout/margin. Mobile default */
+  --layout-container-max: var(--layout-container-max-mobile); /** layout/container-max. Mobile default */
+  --layout-section-spacing: var(--layout-section-spacing-mobile); /** layout/section-spacing. Mobile default */
+}
+@media (min-width: 768px) {
+  :root {
+    --layout-breakpoint: var(--layout-breakpoint-tablet); /** layout/breakpoint tablet */
+    --layout-columns: var(--layout-columns-tablet); /** layout/columns tablet */
+    --layout-gutter: var(--layout-gutter-tablet); /** layout/gutter tablet */
+    --layout-margin: var(--layout-margin-tablet); /** layout/margin tablet */
+    --layout-container-max: var(--layout-container-max-tablet); /** layout/container-max tablet */
+    --layout-section-spacing: var(--layout-section-spacing-tablet); /** layout/section-spacing tablet */
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --layout-breakpoint: var(--layout-breakpoint-desktop); /** layout/breakpoint desktop */
+    --layout-columns: var(--layout-columns-desktop); /** layout/columns desktop */
+    --layout-gutter: var(--layout-gutter-desktop); /** layout/gutter desktop */
+    --layout-margin: var(--layout-margin-desktop); /** layout/margin desktop */
+    --layout-container-max: var(--layout-container-max-desktop); /** layout/container-max desktop */
+    --layout-section-spacing: var(--layout-section-spacing-desktop); /** layout/section-spacing desktop */
+  }
 }
