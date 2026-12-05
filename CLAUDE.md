@@ -27,8 +27,8 @@ Run `npm run tokens:build` after editing any token file.
 ## Typography
 
 Two fonts only:
-- **Fira Code** (mono): DL_ mark, nav links, section labels `01 /`, tags `[Tag_]`
-- **Inter** (sans): Everything else
+- **Fira Code** (mono): DL_ mark, nav links, section labels `01 /`, tags `[Tag_]`, home hero intro (`type/hero-fira`, weight 450), case study title first line (`type/heading-fira`, weight 400)
+- **Inter** (sans): Everything else, including the home hero punchline (`type/hero-bold`, ExtraBold 800, terracotta, one per page)
 
 ## Component patterns
 

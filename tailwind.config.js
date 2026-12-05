@@ -1,4 +1,5 @@
 const typeUtilities = [
+  'hero-fira',
   'hero-bold',
   'hero-light',
   'h1',

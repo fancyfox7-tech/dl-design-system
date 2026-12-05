@@ -1,5 +1,22 @@
 # DL_ Design System
 
+## Using this package in another project
+
+Install the package. This repository is not required.
+
+```bash
+npm install github:fancyfox7-tech/dl-design-system
+```
+
+```jsx
+import 'dl-design-system/styles.css';
+import { Button, Tag, Nav, Footer, Section, CaseStudyCard } from 'dl-design-system';
+```
+
+Before composing pages, read `node_modules/dl-design-system/AGENTS.md`, `node_modules/dl-design-system/CLAUDE.md`, and `node_modules/dl-design-system/src/metadata/*.json`. Generated tokens are in `node_modules/dl-design-system/src/tokens/variables.css` and `node_modules/dl-design-system/src/tokens/tokens.js`. The stylesheet that ships the same variables and the component classes is `dl-design-system/styles.css`.
+
+The rule against test pages, demo pages, and composed screens applies to this design system repository only. Composing pages in a consumer repository is the intended use.
+
 Figma is the source of truth (DL_SimpleDesign_System, file `z2yczJSYNIOVG4quzlmd5Y`).
 
 Read `CLAUDE.md` and `src/metadata/*.json` before generating a component.
@@ -27,6 +44,8 @@ Breakpoints, mobile-first: Mobile 375–767, Tablet 768–1279, Desktop 1280+. T
 | layout/margin | `var(--layout-margin)` | `var(--space-6)` 24 | `var(--space-10)` 40 | `var(--space-16)` 64 |
 | layout/container-max | `var(--layout-container-max)` | 0 fluid | 0 fluid | 1152px |
 | layout/section-spacing | `var(--layout-section-spacing)` | `var(--space-12)` 48 | `var(--space-16)` 64 | `var(--space-20)` 80 |
+| type/hero-fira/size | `var(--type-hero-fira-size)` | 32px | 48px | 64px |
+| type/hero-bold/size | `var(--type-hero-bold-size)` | 40px | 56px | 80px |
 
 `layout/container-max` 0 means fluid. Never emit `max-width: 0`.
 
@@ -68,6 +87,11 @@ Motion: `var(--motion-duration-pulse)` 1000ms, `var(--motion-easing-pulse)` `cub
 - L-32 | Nav menu open and close | animation, until P-14 is decided | none | NEVER
 - L-33 | Nav menu, any motion | respect prefers-reduced-motion | none | MUST
 - L-34 | Nav, all variants | position sticky; top 0; z-index above page content; always visible while scrolling; no hide-on-scroll; no hide-on-idle; no blur; no translucency | color/bg/default `var(--color-bg-default)` | MUST
+- T-01 | two-line case study titles | first line(s) Fira Code Regular 400, color/text/heading-fira; last line Inter ExtraBold 800, color/accent/default | type/heading-fira; color/text/heading-fira; color/accent/default | MUST
+- T-02 | type/heading-fira | used alone, in body text, or as the terracotta accent line | type/heading-fira | NEVER
+- T-03 | home hero punchline | Inter ExtraBold terracotta, one per page | type/hero-bold; color/accent/default | MUST
+- T-04 | home hero intro line | Fira Code 450, size type/hero-fira/size, line-height 105%, letter-spacing -2.5%, color/text/primary | type/hero-fira; type/hero-fira/size | MUST
+- T-05 | home hero pair | intro 32/48/64, punchline 40/56/80 at 375/768/1280 | type/hero-fira/size; type/hero-bold/size | MUST
 
 ## Pending (do not implement)
 

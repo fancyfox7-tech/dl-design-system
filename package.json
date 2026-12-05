@@ -4,7 +4,12 @@
   "description": "DL_ Design System — Agentic component library for Desi Lazova's portfolio",
   "type": "module",
   "files": [
-    "dist"
+    "dist",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "src/metadata",
+    "src/tokens/variables.css",
+    "src/tokens/tokens.js"
   ],
   "main": "./dist/index.js",
   "exports": {

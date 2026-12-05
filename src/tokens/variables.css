@@ -12,65 +12,21 @@
   --layout-container-max-desktop: 1152px; /** layout/container-max. Desktop container width, centered */
   --layout-container-max-mobile: 0px; /** layout/container-max. 0 means fluid, never a width */
   --layout-container-max-tablet: 0px; /** layout/container-max. 0 means fluid, never a width */
-  --motion-duration-pulse: 1000ms; /** motion/duration/pulse */
-  --motion-easing-pulse: cubic-bezier(0, 0, 0.2, 1); /** motion/easing/pulse */
-  --primitive-white: #ffffff; /** Pure white — base background */
-  --primitive-black: #302b2b; /** Near-black — base text */
-  --primitive-terracotta-60: #c4633d; /** Terracotta light — pressed state rebound */
-  --primitive-terracotta-100: #a63d1f; /** Brand accent — the only accent color */
-  --primitive-terracotta-140: #7a2d15; /** Terracotta dark — hover state */
-  --primitive-gray-100: #f5f5f5; /** Light surface — card and section backgrounds */
-  --primitive-border-default: #e5e5e5; /** Subtle border — visual equivalent of rgba(0,0,0,0.1) */
-  --primitive-green-100: #2d6a4f; /** Success — muted green */
-  --primitive-green-live: #4ade80; /** primitive/green-live. Status ring */
-  --primitive-green-500: #22c55e; /** primitive/green-500. Status dot core */
-  --primitive-yellow-100: #92711a; /** Warning — warm amber */
-  --primitive-red-100: #8b1a1a; /** Error — distinct from terracotta */
-  --primitive-blue-100: #2d4a7a; /** Info — calm blue */
-  --space-1: 4px; /** Base unit */
-  --space-2: 8px; /** Inline gaps */
-  --space-3: 12px; /** Sub-element spacing */
-  --space-4: 16px; /** Standard component padding */
-  --space-6: 24px; /** Card padding */
-  --space-8: 32px; /** Component-to-component gap */
-  --space-10: 40px; /** Large component spacing */
-  --space-12: 48px; /** Section breaks */
-  --space-16: 64px; /** Layout whitespace */
-  --space-20: 80px; /** Page section padding */
-  --space-24: 96px; /** Hero-level spacing */
-  --radius-none: 0px; /** No radius */
-  --radius-sm: 4px; /** Tags, chips */
-  --radius-md: 8px; /** Cards, modals */
-  --radius-lg: 16px; /** Large surfaces */
-  --radius-full: 999px; /** Pills — all buttons */
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.10); /** Subtle containment */
-  --shadow-md: 0 4px 6px rgba(0,0,0,0.10); /** Dropdowns */
-  --shadow-lg: 0 10px 15px rgba(0,0,0,0.10); /** Modals */
-  --shadow-card-hover: 0 8px 30px rgba(0,0,0,0.12); /** Card hover */
-  --shadow-focus: 0 0 0 2px #302B2B; /** Focus ring */
-  --duration-fast: 100ms; /** Hover transitions */
-  --duration-normal: 200ms; /** State changes */
-  --duration-moderate: 300ms; /** Modals, panels */
-  --duration-slow: 500ms; /** Page transitions */
-  --color-bg-hover: rgba(166, 61, 31, 0.06); /** Interactive card hover tint */
-  --color-text-secondary: rgba(0, 0, 0, 0.7); /** Secondary text */
-  --color-text-tertiary: rgba(0, 0, 0, 0.55); /** Tertiary text */
-  --color-text-disabled: rgba(0, 0, 0, 0.35); /** Disabled text */
-  --color-text-placeholder: rgba(0, 0, 0, 0.35); /** Placeholder text. Same alpha as disabled, separate Figma token */
-  --color-feedback-success-bg: rgba(45, 106, 79, 0.08); /** Success background */
-  --color-feedback-warning-bg: rgba(146, 113, 26, 0.08); /** Warning background */
-  --color-feedback-error-bg: rgba(139, 26, 26, 0.08); /** Error background */
-  --color-feedback-info-bg: rgba(45, 74, 122, 0.08); /** Info background */
-  --color-feedback-success-subtle: #e5f5eb; /** Success subtle background */
-  --color-feedback-warning-subtle: #faf2de; /** Warning subtle background */
-  --color-feedback-error-subtle: #fae8e8; /** Error subtle background */
-  --color-feedback-info-subtle: #e5edfa; /** Info subtle background */
-  --color-feedback-warning-text: #73590d; /** Warning text */
-  --elevation-flat: none; /** DL_ default */
+  --type-hero-fira-size-desktop: 64px; /** type/hero-fira/size. Desktop 1280 */
+  --type-hero-fira-size-mobile: 32px; /** type/hero-fira/size. Mobile 375 */
+  --type-hero-fira-size-tablet: 48px; /** type/hero-fira/size. Tablet 768 */
+  --type-hero-fira-font-family: 'Fira Code'; /** type/hero-fira */
+  --type-hero-fira-font-weight: 450; /** type/hero-fira */
+  --type-hero-fira-font-size: var(--type-hero-fira-size); /** type/hero-fira. Bound to type/hero-fira/size */
+  --type-hero-fira-line-height: 105%; /** type/hero-fira */
+  --type-hero-fira-letter-spacing: -0.025em; /** type/hero-fira. Figma letter-spacing -2.5% */
+  --type-hero-bold-size-desktop: 80px; /** type/hero-bold/size. Desktop 1280 */
+  --type-hero-bold-size-mobile: 40px; /** type/hero-bold/size. Mobile 375 */
+  --type-hero-bold-size-tablet: 56px; /** type/hero-bold/size. Tablet 768 */
   --type-hero-bold-font-family: Inter; /** type/hero-bold */
   --type-hero-bold-font-weight: 800; /** type/hero-bold */
-  --type-hero-bold-font-size: 80px; /** type/hero-bold */
-  --type-hero-bold-line-height: 88px; /** type/hero-bold */
+  --type-hero-bold-font-size: var(--type-hero-bold-size); /** type/hero-bold. Bound to type/hero-bold/size */
+  --type-hero-bold-line-height: 110%; /** type/hero-bold. Was 88px at 80px */
   --type-hero-bold-letter-spacing: -0.03em; /** type/hero-bold */
   --type-hero-light-font-family: Inter; /** type/hero-light */
   --type-hero-light-font-weight: 400; /** type/hero-light */
@@ -132,6 +88,61 @@
   --type-heading-fira-font-size: 48px; /** type/heading-fira */
   --type-heading-fira-line-height: 115%; /** type/heading-fira */
   --type-heading-fira-letter-spacing: -0.01em; /** type/heading-fira */
+  --motion-duration-pulse: 1000ms; /** motion/duration/pulse */
+  --motion-easing-pulse: cubic-bezier(0, 0, 0.2, 1); /** motion/easing/pulse */
+  --primitive-white: #ffffff; /** Pure white — base background */
+  --primitive-black: #302b2b; /** Near-black — base text */
+  --primitive-terracotta-60: #c4633d; /** Terracotta light — pressed state rebound */
+  --primitive-terracotta-100: #a63d1f; /** Brand accent — the only accent color */
+  --primitive-terracotta-140: #7a2d15; /** Terracotta dark — hover state */
+  --primitive-gray-100: #f5f5f5; /** Light surface — card and section backgrounds */
+  --primitive-border-default: #e5e5e5; /** Subtle border — visual equivalent of rgba(0,0,0,0.1) */
+  --primitive-green-100: #2d6a4f; /** Success — muted green */
+  --primitive-green-live: #4ade80; /** primitive/green-live. Status ring */
+  --primitive-green-500: #22c55e; /** primitive/green-500. Status dot core */
+  --primitive-yellow-100: #92711a; /** Warning — warm amber */
+  --primitive-red-100: #8b1a1a; /** Error — distinct from terracotta */
+  --primitive-blue-100: #2d4a7a; /** Info — calm blue */
+  --space-1: 4px; /** Base unit */
+  --space-2: 8px; /** Inline gaps */
+  --space-3: 12px; /** Sub-element spacing */
+  --space-4: 16px; /** Standard component padding */
+  --space-6: 24px; /** Card padding */
+  --space-8: 32px; /** Component-to-component gap */
+  --space-10: 40px; /** Large component spacing */
+  --space-12: 48px; /** Section breaks */
+  --space-16: 64px; /** Layout whitespace */
+  --space-20: 80px; /** Page section padding */
+  --space-24: 96px; /** Hero-level spacing */
+  --radius-none: 0px; /** No radius */
+  --radius-sm: 4px; /** Tags, chips */
+  --radius-md: 8px; /** Cards, modals */
+  --radius-lg: 16px; /** Large surfaces */
+  --radius-full: 999px; /** Pills — all buttons */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.10); /** Subtle containment */
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.10); /** Dropdowns */
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.10); /** Modals */
+  --shadow-card-hover: 0 8px 30px rgba(0,0,0,0.12); /** Card hover */
+  --shadow-focus: 0 0 0 2px #302B2B; /** Focus ring */
+  --duration-fast: 100ms; /** Hover transitions */
+  --duration-normal: 200ms; /** State changes */
+  --duration-moderate: 300ms; /** Modals, panels */
+  --duration-slow: 500ms; /** Page transitions */
+  --color-bg-hover: rgba(166, 61, 31, 0.06); /** Interactive card hover tint */
+  --color-text-secondary: rgba(0, 0, 0, 0.7); /** Secondary text */
+  --color-text-tertiary: rgba(0, 0, 0, 0.55); /** Tertiary text */
+  --color-text-disabled: rgba(0, 0, 0, 0.35); /** Disabled text */
+  --color-text-placeholder: rgba(0, 0, 0, 0.35); /** Placeholder text. Same alpha as disabled, separate Figma token */
+  --color-feedback-success-bg: rgba(45, 106, 79, 0.08); /** Success background */
+  --color-feedback-warning-bg: rgba(146, 113, 26, 0.08); /** Warning background */
+  --color-feedback-error-bg: rgba(139, 26, 26, 0.08); /** Error background */
+  --color-feedback-info-bg: rgba(45, 74, 122, 0.08); /** Info background */
+  --color-feedback-success-subtle: #e5f5eb; /** Success subtle background */
+  --color-feedback-warning-subtle: #faf2de; /** Warning subtle background */
+  --color-feedback-error-subtle: #fae8e8; /** Error subtle background */
+  --color-feedback-info-subtle: #e5edfa; /** Info subtle background */
+  --color-feedback-warning-text: #73590d; /** Warning text */
+  --elevation-flat: none; /** DL_ default */
   --layout-gutter-desktop: var(--space-6); /** layout/gutter. Alias of space/6 */
   --layout-gutter-mobile: var(--space-4); /** layout/gutter. Alias of space/4 */
   --layout-gutter-tablet: var(--space-6); /** layout/gutter. Alias of space/6 */
@@ -193,6 +204,8 @@
   --layout-margin: var(--layout-margin-mobile); /** layout/margin. Mobile default */
   --layout-container-max: var(--layout-container-max-mobile); /** layout/container-max. Mobile default */
   --layout-section-spacing: var(--layout-section-spacing-mobile); /** layout/section-spacing. Mobile default */
+  --type-hero-fira-size: var(--type-hero-fira-size-mobile); /** type/hero-fira/size. Mobile default */
+  --type-hero-bold-size: var(--type-hero-bold-size-mobile); /** type/hero-bold/size. Mobile default */
 }
 @media (min-width: 768px) {
   :root {
@@ -202,6 +215,8 @@
     --layout-margin: var(--layout-margin-tablet); /** layout/margin tablet */
     --layout-container-max: var(--layout-container-max-tablet); /** layout/container-max tablet */
     --layout-section-spacing: var(--layout-section-spacing-tablet); /** layout/section-spacing tablet */
+    --type-hero-fira-size: var(--type-hero-fira-size-tablet); /** type/hero-fira/size tablet */
+    --type-hero-bold-size: var(--type-hero-bold-size-tablet); /** type/hero-bold/size tablet */
   }
 }
 
@@ -213,5 +228,7 @@
     --layout-margin: var(--layout-margin-desktop); /** layout/margin desktop */
     --layout-container-max: var(--layout-container-max-desktop); /** layout/container-max desktop */
     --layout-section-spacing: var(--layout-section-spacing-desktop); /** layout/section-spacing desktop */
+    --type-hero-fira-size: var(--type-hero-fira-size-desktop); /** type/hero-fira/size desktop */
+    --type-hero-bold-size: var(--type-hero-bold-size-desktop); /** type/hero-bold/size desktop */
   }
 }

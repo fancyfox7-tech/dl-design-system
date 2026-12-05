@@ -22,9 +22,13 @@ The app needs React 18. One stylesheet ships the tokens and the component classe
 npm install github:fancyfox7-tech/dl-design-system
 ```
 
+The install includes `AGENTS.md`, `CLAUDE.md`, `src/metadata`, and the generated token files `src/tokens/variables.css` and `src/tokens/tokens.js`. Before composing pages, read `node_modules/dl-design-system/AGENTS.md`, `node_modules/dl-design-system/CLAUDE.md`, and `node_modules/dl-design-system/src/metadata/*.json`.
+
+The rule against test pages, demo pages, and composed screens applies to this design system repository only. Composing pages in your own repository is the intended use.
+
 ```jsx
 import 'dl-design-system/styles.css';
-import { Nav, Section, CaseStudyCard, Button, Tag, Footer } from 'dl-design-system';
+import { Button, Tag, Nav, Footer, Section, CaseStudyCard } from 'dl-design-system';
 
 export default function Page() {
   return (
