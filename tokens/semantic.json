@@ -92,11 +92,18 @@
     "focus": { "$value": "{shadow.focus}", "$type": "shadow", "$description": "Focus ring" }
   },
   "type": {
+    "heroFira": {
+      "fontFamily": { "$value": "Fira Code", "$type": "fontFamily", "$description": "type/hero-fira" },
+      "fontWeight": { "$value": "450", "$type": "fontWeight", "$description": "type/hero-fira" },
+      "fontSize": { "$value": "var(--type-hero-fira-size)", "$type": "fontSize", "$description": "type/hero-fira. Bound to type/hero-fira/size" },
+      "lineHeight": { "$value": "105%", "$type": "dimension", "$description": "type/hero-fira" },
+      "letterSpacing": { "$value": "-0.025em", "$type": "dimension", "$description": "type/hero-fira. Figma letter-spacing -2.5%" }
+    },
     "heroBold": {
       "fontFamily": { "$value": "Inter", "$type": "fontFamily", "$description": "type/hero-bold" },
       "fontWeight": { "$value": "800", "$type": "fontWeight", "$description": "type/hero-bold" },
-      "fontSize": { "$value": "80px", "$type": "fontSize", "$description": "type/hero-bold" },
-      "lineHeight": { "$value": "88px", "$type": "dimension", "$description": "type/hero-bold" },
+      "fontSize": { "$value": "var(--type-hero-bold-size)", "$type": "fontSize", "$description": "type/hero-bold. Bound to type/hero-bold/size" },
+      "lineHeight": { "$value": "110%", "$type": "dimension", "$description": "type/hero-bold. Was 88px at 80px" },
       "letterSpacing": { "$value": "-0.03em", "$type": "dimension", "$description": "type/hero-bold" }
     },
     "heroLight": {

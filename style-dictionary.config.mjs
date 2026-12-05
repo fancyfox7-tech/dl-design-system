@@ -114,6 +114,43 @@ if (!css.includes('--primitive-green-500: #22c55e') && !css.includes('--primitiv
   throw new Error('Missing primitive/green-500');
 }
 
+const typeSizes = ['hero-fira', 'hero-bold'];
+const typeSizeExpect = {
+  'hero-fira-size-mobile': '32px',
+  'hero-fira-size-tablet': '48px',
+  'hero-fira-size-desktop': '64px',
+  'hero-bold-size-mobile': '40px',
+  'hero-bold-size-tablet': '56px',
+  'hero-bold-size-desktop': '80px',
+};
+for (const [name, value] of Object.entries(typeSizeExpect)) {
+  const needle = `--type-${name}: ${value}`;
+  if (!css.includes(needle)) {
+    throw new Error(`Expected ${needle} in ${cssPath}`);
+  }
+}
+
+const typeStyleExpect = [
+  "--type-hero-fira-font-family: 'Fira Code'",
+  '--type-hero-fira-font-weight: 450',
+  '--type-hero-fira-font-size: var(--type-hero-fira-size)',
+  '--type-hero-fira-line-height: 105%',
+  '--type-hero-fira-letter-spacing: -0.025em',
+  '--type-hero-bold-font-family: Inter',
+  '--type-hero-bold-font-weight: 800',
+  '--type-hero-bold-font-size: var(--type-hero-bold-size)',
+  '--type-hero-bold-line-height: 110%',
+  '--type-heading-fira-font-weight: 400',
+  '--type-heading-fira-font-size: 48px',
+  '--type-heading-fira-line-height: 115%',
+  '--type-heading-fira-letter-spacing: -0.01em',
+];
+for (const needle of typeStyleExpect) {
+  if (!css.includes(needle)) {
+    throw new Error(`Expected ${needle} in ${cssPath}`);
+  }
+}
+
 const radiusLines = radiusAliases
   .map((name) => `  --radius-${name}: var(--radius-${name}-default); /** Alias of radius/${name}/default */`)
   .join('\n');
@@ -122,21 +159,35 @@ const layoutDefault = layoutProps
   .map((prop) => `  --layout-${prop}: var(--layout-${prop}-mobile); /** layout/${prop}. Mobile default */`)
   .join('\n');
 
+const typeSizeDefault = typeSizes
+  .map((name) => `  --type-${name}-size: var(--type-${name}-size-mobile); /** type/${name}/size. Mobile default */`)
+  .join('\n');
+
 function layoutOverride(mode) {
   return layoutProps
     .map((prop) => `    --layout-${prop}: var(--layout-${prop}-${mode}); /** layout/${prop} ${mode} */`)
     .join('\n');
 }
 
+function typeSizeOverride(mode) {
+  return typeSizes
+    .map((name) => `    --type-${name}-size: var(--type-${name}-size-${mode}); /** type/${name}/size ${mode} */`)
+    .join('\n');
+}
+
+function responsiveOverride(mode) {
+  return `${layoutOverride(mode)}\n${typeSizeOverride(mode)}`;
+}
+
 const media = `@media (min-width: 768px) {
   :root {
-${layoutOverride('tablet')}
+${responsiveOverride('tablet')}
   }
 }
 
 @media (min-width: 1280px) {
   :root {
-${layoutOverride('desktop')}
+${responsiveOverride('desktop')}
   }
 }
 `;
@@ -147,7 +198,7 @@ if (!cssClosed.endsWith('}')) {
 }
 fs.writeFileSync(
   cssPath,
-  `${cssClosed.slice(0, -1)}\n${radiusLines}\n${layoutDefault}\n}\n${media}`,
+  `${cssClosed.slice(0, -1)}\n${radiusLines}\n${layoutDefault}\n${typeSizeDefault}\n}\n${media}`,
 );
 
 const jsPath = 'src/tokens/tokens.js';
@@ -177,10 +228,41 @@ const jsExports = [
   'ColorStatusLiveCore',
   'PrimitiveGreenLive',
   'PrimitiveGreen500',
+  'TypeHeroFiraFontFamily',
+  'TypeHeroFiraFontWeight',
+  'TypeHeroFiraFontSize',
+  'TypeHeroFiraLineHeight',
+  'TypeHeroFiraLetterSpacing',
+  'TypeHeroFiraSizeMobile',
+  'TypeHeroFiraSizeTablet',
+  'TypeHeroFiraSizeDesktop',
+  'TypeHeroBoldSizeMobile',
+  'TypeHeroBoldSizeTablet',
+  'TypeHeroBoldSizeDesktop',
 ];
 for (const name of jsExports) {
   if (!js.includes(`export const ${name}`)) {
     throw new Error(`Missing export ${name} in ${jsPath}`);
+  }
+}
+
+const typeJsExpect = [
+  'export const TypeHeroFiraFontWeight = "450"',
+  'export const TypeHeroFiraFontSize = "var(--type-hero-fira-size)"',
+  'export const TypeHeroFiraLineHeight = "105%"',
+  'export const TypeHeroFiraLetterSpacing = "-0.025em"',
+  'export const TypeHeroFiraSizeMobile = "32px"',
+  'export const TypeHeroFiraSizeTablet = "48px"',
+  'export const TypeHeroFiraSizeDesktop = "64px"',
+  'export const TypeHeroBoldFontSize = "var(--type-hero-bold-size)"',
+  'export const TypeHeroBoldLineHeight = "110%"',
+  'export const TypeHeroBoldSizeMobile = "40px"',
+  'export const TypeHeroBoldSizeTablet = "56px"',
+  'export const TypeHeroBoldSizeDesktop = "80px"',
+];
+for (const needle of typeJsExpect) {
+  if (!js.includes(needle)) {
+    throw new Error(`Expected ${needle} in ${jsPath}`);
   }
 }
 

@@ -22,7 +22,7 @@ Read `CLAUDE.md` and `src/metadata/*.json` before generating a component. Layout
 
 Breakpoints, mobile-first: Mobile 375–767, Tablet 768–1279, Desktop 1280+. Tailwind: `tablet` 768px, `desktop` 1280px.
 
-`var(--layout-margin)` 24 / 40 / 64. `var(--layout-gutter)` 16 / 24 / 24. `var(--layout-columns)` 4 / 8 / 12. `var(--layout-section-spacing)` 48 / 64 / 80. `var(--layout-container-max)` 0 / 0 / 1152. 0 means fluid. Never `max-width: 0`.
+`var(--layout-margin)` 24 / 40 / 64. `var(--layout-gutter)` 16 / 24 / 24. `var(--layout-columns)` 4 / 8 / 12. `var(--layout-section-spacing)` 48 / 64 / 80. `var(--layout-container-max)` 0 / 0 / 1152. 0 means fluid. Never `max-width: 0`. `var(--type-hero-fira-size)` 32 / 48 / 64. `var(--type-hero-bold-size)` 40 / 56 / 80.
 
 ## Decided rules
 
@@ -60,6 +60,11 @@ Breakpoints, mobile-first: Mobile 375–767, Tablet 768–1279, Desktop 1280+. T
 - L-32 | Nav menu open and close | animation, until P-14 is decided | none | NEVER
 - L-33 | Nav menu, any motion | respect prefers-reduced-motion | none | MUST
 - L-34 | Nav, all variants | position sticky; top 0; z-index above page content; always visible while scrolling; no hide-on-scroll; no hide-on-idle; no blur; no translucency | color/bg/default `var(--color-bg-default)` | MUST
+- T-01 | two-line case study titles | first line(s) Fira Code Regular 400, color/text/heading-fira; last line Inter ExtraBold 800, color/accent/default | type/heading-fira; color/text/heading-fira; color/accent/default | MUST
+- T-02 | type/heading-fira | used alone, in body text, or as the terracotta accent line | type/heading-fira | NEVER
+- T-03 | home hero punchline | Inter ExtraBold terracotta, one per page | type/hero-bold; color/accent/default | MUST
+- T-04 | home hero intro line | Fira Code 450, size type/hero-fira/size, line-height 105%, letter-spacing -2.5%, color/text/primary | type/hero-fira; type/hero-fira/size | MUST
+- T-05 | home hero pair | intro 32/48/64, punchline 40/56/80 at 375/768/1280 | type/hero-fira/size; type/hero-bold/size | MUST
 
 ## Pending (do not implement)
 

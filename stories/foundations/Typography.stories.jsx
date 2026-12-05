@@ -7,7 +7,7 @@ export default {
     docs: {
       description: {
         component:
-          'DL_ type system. Thirteen text styles from the type tokens. Two fonts only: Inter (sans) and Fira Code (mono). No italic. Sentence case. Letter spacing is an em value (Figma percent of font size). Hero bold is Inter 800 at 80px.',
+          'DL_ type system. Fourteen text styles from the type tokens. Two fonts only: Inter (sans) and Fira Code (mono). No italic. Sentence case. Letter spacing is an em value (Figma percent of font size). Hero fira is Fira Code 450, size type/hero-fira/size, line-height 105%, letter-spacing -2.5%. Hero bold is Inter 800, size type/hero-bold/size, line-height 110%.',
       },
     },
   },
@@ -31,11 +31,18 @@ export const TypeScale = {
       <h3 style={{ fontSize: '14px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#111', marginBottom: '8px' }}>Type scale</h3>
 
       <TypeRow
+        token="type/hero-fira"
+        specs="Fira Code 450 · 32/48/64 · 105% · -0.025em"
+        preview="Intro line"
+        className="text-hero-fira"
+        style={{ ...family('hero-fira'), color: 'var(--color-text-primary)' }}
+      />
+      <TypeRow
         token="type/hero-bold"
-        specs="Inter 800 · 80px · 88px · -0.03em"
-        preview="for people."
+        specs="Inter 800 · 40/56/80 · 110% · -0.03em"
+        preview="Punchline."
         className="text-hero-bold"
-        style={{ ...family('hero-bold'), color: '#A63D1F' }}
+        style={{ ...family('hero-bold'), color: 'var(--color-accent-default)' }}
       />
       <TypeRow
         token="type/hero-light"
@@ -123,4 +130,59 @@ export const TypeScale = {
       />
     </div>
   ),
+};
+
+function HeroPair() {
+  return (
+    <div data-hero-pair="" style={{ padding: 'var(--layout-margin)' }}>
+      <p
+        data-type="type/hero-fira"
+        className="text-hero-fira"
+        style={{ ...family('hero-fira'), color: 'var(--color-text-primary)' }}
+      >
+        Intro line
+      </p>
+      <p
+        data-type="type/hero-bold"
+        className="text-hero-bold"
+        style={{ ...family('hero-bold'), color: 'var(--color-accent-default)' }}
+      >
+        Punchline.
+      </p>
+    </div>
+  );
+}
+
+const heroPairDocs = {
+  description: {
+    story:
+      'Home hero pair. Intro is type/hero-fira at 32/48/64. Punchline is type/hero-bold at 40/56/80. Sizes follow the dl375, dl768, and dl1280 viewports.',
+  },
+};
+
+export const HeroPair375 = {
+  parameters: {
+    layout: 'fullscreen',
+    viewport: { defaultViewport: 'dl375' },
+    docs: heroPairDocs,
+  },
+  render: () => <HeroPair />,
+};
+
+export const HeroPair768 = {
+  parameters: {
+    layout: 'fullscreen',
+    viewport: { defaultViewport: 'dl768' },
+    docs: heroPairDocs,
+  },
+  render: () => <HeroPair />,
+};
+
+export const HeroPair1280 = {
+  parameters: {
+    layout: 'fullscreen',
+    viewport: { defaultViewport: 'dl1280' },
+    docs: heroPairDocs,
+  },
+  render: () => <HeroPair />,
 };

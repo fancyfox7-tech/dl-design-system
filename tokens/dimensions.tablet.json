@@ -42,5 +42,25 @@
         "$description": "layout/section-spacing. Alias of space/16"
       }
     }
+  },
+  "type": {
+    "heroFira": {
+      "size": {
+        "tablet": {
+          "$value": "48px",
+          "$type": "dimension",
+          "$description": "type/hero-fira/size. Tablet 768"
+        }
+      }
+    },
+    "heroBold": {
+      "size": {
+        "tablet": {
+          "$value": "56px",
+          "$type": "dimension",
+          "$description": "type/hero-bold/size. Tablet 768"
+        }
+      }
+    }
   }
 }
