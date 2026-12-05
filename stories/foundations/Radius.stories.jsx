@@ -7,7 +7,7 @@ export default {
     docs: {
       description: {
         component:
-          'DL_ radius tokens. Semantic names match Figma and end in /default. Card is 16px. Button and tag are 999px pills. Input is 8px. CSS variables --radius-button, --radius-card, --radius-tag, and --radius-input alias those /default tokens.',
+          'DL_ radius tokens. Button, card, tag, and input end in /default. Image is 8px (--radius-image, same primitive as input). Portrait is 999px (--radius-portrait, same primitive as button and tag). CSS variables --radius-button, --radius-card, --radius-tag, and --radius-input alias the /default tokens.',
       },
     },
   },
@@ -48,6 +48,8 @@ export const RadiusScale = {
         <Row token="radius/card/default" variable="--radius-card-default" value="16px" description="Card corners" />
         <Row token="radius/tag/default" variable="--radius-tag-default" value="999px" description="Tag pills" />
         <Row token="radius/input/default" variable="--radius-input-default" value="8px" description="Input fields" />
+        <Row token="radius/image" variable="--radius-image" value="8px" description="Images. Aliases radius/md, same 8px as input" />
+        <Row token="radius/portrait" variable="--radius-portrait" value="999px" description="Portraits. Aliases radius/full, same 999px as button and tag" />
       </Section>
 
       <Section title="Primitive">

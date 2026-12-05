@@ -1,3 +1,19 @@
+const typeUtilities = [
+  'hero-bold',
+  'hero-light',
+  'h1',
+  'h2',
+  'h3',
+  'h4',
+  'body-lg',
+  'body',
+  'label',
+  'section-label',
+  'caption',
+  'mark',
+  'heading-fira',
+];
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -24,7 +40,22 @@ export default {
         card:   'var(--radius-card-default)',
         tag:    'var(--radius-tag-default)',
         input:  'var(--radius-input-default)',
+        image: 'var(--radius-image)',
+        portrait: 'var(--radius-portrait)',
       },
+      fontSize: Object.fromEntries(
+        typeUtilities.map((name) => [
+          name,
+          [
+            `var(--type-${name}-font-size)`,
+            {
+              lineHeight: `var(--type-${name}-line-height)`,
+              letterSpacing: `var(--type-${name}-letter-spacing)`,
+              fontWeight: `var(--type-${name}-font-weight)`,
+            },
+          ],
+        ]),
+      ),
       spacing: {
         'inline-xs': 'var(--spacing-inline-xs)',
         'inline-sm': 'var(--spacing-inline-sm)',
