@@ -22,6 +22,10 @@ export default {
   ],
   theme: {
     extend: {
+      screens: {
+        tablet: '768px',
+        desktop: '1280px',
+      },
       colors: {
         bg:      'var(--color-bg-default)',
         text:    'var(--color-text-primary)',
@@ -30,6 +34,8 @@ export default {
         'accent-pressed': 'var(--color-accent-pressed)',
         surface: 'var(--color-surface-default)',
         border:  'var(--color-border-default)',
+        'status-live': 'var(--color-status-live)',
+        'status-live-core': 'var(--color-status-live-core)',
       },
       fontFamily: {
         mono: ['"Fira Code"', 'monospace'],
@@ -70,6 +76,9 @@ export default {
       boxShadow: {
         'card-hover': 'var(--elevation-card-hover)',
         'focus':      'var(--elevation-focus)',
+      },
+      animation: {
+        'status-pulse': 'dl-status-pulse var(--motion-duration-pulse) var(--motion-easing-pulse) infinite',
       },
     },
   },

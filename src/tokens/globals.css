@@ -28,3 +28,17 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Status ring pulse. motion/duration/pulse + motion/easing/pulse. */
+@keyframes dl-status-pulse {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-status-pulse {
+    animation: none !important;
+  }
+}

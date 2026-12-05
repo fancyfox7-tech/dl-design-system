@@ -2,6 +2,26 @@
  * Do not edit directly, this file was auto-generated.
  */
 
+export const LayoutBreakpointDesktop = "1280px"; // layout/breakpoint. Desktop min width. Desktop 1280 and up
+export const LayoutBreakpointMobile = "375px"; // layout/breakpoint. Mobile min width. Mobile 375 to 767
+export const LayoutBreakpointTablet = "768px"; // layout/breakpoint. Tablet min width. Tablet 768 to 1279
+export const LayoutColumnsDesktop = "12"; // layout/columns. Unitless. Desktop
+export const LayoutColumnsMobile = "4"; // layout/columns. Unitless. Mobile
+export const LayoutColumnsTablet = "8"; // layout/columns. Unitless. Tablet
+export const LayoutGutterDesktop = "24px"; // layout/gutter. Alias of space/6
+export const LayoutGutterMobile = "16px"; // layout/gutter. Alias of space/4
+export const LayoutGutterTablet = "24px"; // layout/gutter. Alias of space/6
+export const LayoutMarginDesktop = "64px"; // layout/margin. Alias of space/16
+export const LayoutMarginMobile = "24px"; // layout/margin. Alias of space/6
+export const LayoutMarginTablet = "40px"; // layout/margin. Alias of space/10
+export const LayoutContainerMaxDesktop = "1152px"; // layout/container-max. Desktop container width, centered
+export const LayoutContainerMaxMobile = "0px"; // layout/container-max. 0 means fluid, never a width
+export const LayoutContainerMaxTablet = "0px"; // layout/container-max. 0 means fluid, never a width
+export const LayoutSectionSpacingDesktop = "80px"; // layout/section-spacing. Alias of space/20
+export const LayoutSectionSpacingMobile = "48px"; // layout/section-spacing. Alias of space/12
+export const LayoutSectionSpacingTablet = "64px"; // layout/section-spacing. Alias of space/16
+export const MotionDurationPulse = "1000ms"; // motion/duration/pulse
+export const MotionEasingPulse = [0, 0, 0.2, 1]; // motion/easing/pulse
 export const PrimitiveWhite = "#ffffff"; // Pure white — base background
 export const PrimitiveBlack = "#302b2b"; // Near-black — base text
 export const PrimitiveTerracotta60 = "#c4633d"; // Terracotta light — pressed state rebound
@@ -10,6 +30,8 @@ export const PrimitiveTerracotta140 = "#7a2d15"; // Terracotta dark — hover st
 export const PrimitiveGray100 = "#f5f5f5"; // Light surface — card and section backgrounds
 export const PrimitiveBorderDefault = "#e5e5e5"; // Subtle border — visual equivalent of rgba(0,0,0,0.1)
 export const PrimitiveGreen100 = "#2d6a4f"; // Success — muted green
+export const PrimitiveGreenLive = "#4ade80"; // primitive/green-live. Status ring
+export const PrimitiveGreen500 = "#22c55e"; // primitive/green-500. Status dot core
 export const PrimitiveYellow100 = "#92711a"; // Warning — warm amber
 export const PrimitiveRed100 = "#8b1a1a"; // Error — distinct from terracotta
 export const PrimitiveBlue100 = "#2d4a7a"; // Info — calm blue
@@ -62,6 +84,8 @@ export const ColorBorderHover = "#a63d1f"; // Card bottom border on hover
 export const ColorAccentDefault = "#a63d1f"; // Primary accent — one per viewport
 export const ColorAccentHover = "#7a2d15"; // Hover — darker
 export const ColorAccentPressed = "#c4633d"; // Pressed — lighter rebound
+export const ColorStatusLive = "#4ade80"; // color/status/live. Status ring. Alias of primitive/green-live
+export const ColorStatusLiveCore = "#22c55e"; // color/status/live-core. Status dot. Alias of primitive/green-500
 export const ColorFeedbackSuccess = "#2d6a4f"; // Confirmation
 export const ColorFeedbackSuccessBg = "#2d6a4f14"; // Success background
 export const ColorFeedbackWarning = "#92711a"; // Caution

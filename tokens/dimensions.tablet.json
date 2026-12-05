@@ -1,0 +1,46 @@
+{
+  "layout": {
+    "breakpoint": {
+      "tablet": {
+        "$value": "768px",
+        "$type": "dimension",
+        "$description": "layout/breakpoint. Tablet min width. Tablet 768 to 1279"
+      }
+    },
+    "columns": {
+      "tablet": {
+        "$value": "8",
+        "$type": "number",
+        "$description": "layout/columns. Unitless. Tablet"
+      }
+    },
+    "gutter": {
+      "tablet": {
+        "$value": "{space.6}",
+        "$type": "dimension",
+        "$description": "layout/gutter. Alias of space/6"
+      }
+    },
+    "margin": {
+      "tablet": {
+        "$value": "{space.10}",
+        "$type": "dimension",
+        "$description": "layout/margin. Alias of space/10"
+      }
+    },
+    "container-max": {
+      "tablet": {
+        "$value": "0px",
+        "$type": "dimension",
+        "$description": "layout/container-max. 0 means fluid, never a width"
+      }
+    },
+    "section-spacing": {
+      "tablet": {
+        "$value": "{space.16}",
+        "$type": "dimension",
+        "$description": "layout/section-spacing. Alias of space/16"
+      }
+    }
+  }
+}
