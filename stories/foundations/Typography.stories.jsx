@@ -6,92 +6,120 @@ export default {
     layout: 'padded',
     docs: {
       description: {
-        component: 'DL_ type system. Two fonts only: Inter (sans) for everything, Fira Code (mono) for structural elements. No italic ever. Sentence case always. Hero pattern: Fira Code dark line 1, Inter 800 terracotta line 2.',
+        component:
+          'DL_ type system. Thirteen text styles from the type tokens. Two fonts only: Inter (sans) and Fira Code (mono). No italic. Sentence case. Letter spacing is an em value (Figma percent of font size). Hero bold is Inter 800 at 80px.',
       },
     },
   },
 };
 
-const TypeRow = ({ token, specs, preview, style }) => (
+const TypeRow = ({ token, specs, preview, className, style }) => (
   <div style={{ display: 'flex', alignItems: 'baseline', gap: '32px', padding: '20px 0', borderBottom: '0.5px solid #F0F0F0' }}>
-    <div style={{ minWidth: '200px' }}>
+    <div style={{ minWidth: '240px', flexShrink: 0 }}>
       <div style={{ fontFamily: '"Fira Code", monospace', fontSize: '12px', color: '#A63D1F' }}>{token}</div>
       <div style={{ fontFamily: '"Inter", sans-serif', fontSize: '11px', color: '#999', marginTop: '2px' }}>{specs}</div>
     </div>
-    <div style={style}>{preview}</div>
+    <div data-type={token} className={className} style={style}>{preview}</div>
   </div>
 );
 
+const family = (name) => ({ fontFamily: `var(--type-${name}-font-family)` });
+
 export const TypeScale = {
   render: () => (
-    <div style={{ fontFamily: '"Inter", sans-serif', maxWidth: '900px' }}>
+    <div style={{ fontFamily: '"Inter", sans-serif', maxWidth: '1100px' }}>
       <h3 style={{ fontSize: '14px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#111', marginBottom: '8px' }}>Type scale</h3>
 
       <TypeRow
         token="type/hero-bold"
-        specs="Inter 800 · 80px · −0.03em"
+        specs="Inter 800 · 80px · 88px · -0.03em"
         preview="for people."
-        style={{ fontFamily: '"Inter"', fontSize: '56px', fontWeight: 800, color: '#A63D1F', letterSpacing: '-0.03em', lineHeight: 1 }}
+        className="text-hero-bold"
+        style={{ ...family('hero-bold'), color: '#A63D1F' }}
       />
       <TypeRow
         token="type/hero-light"
-        specs="Inter 400 · 72px · −0.02em"
+        specs="Inter 400 · 72px · 80px · -0.02em"
         preview="I simplify complexity"
-        style={{ fontFamily: '"Inter"', fontSize: '42px', fontWeight: 400, color: '#111', letterSpacing: '-0.02em', lineHeight: 1.1 }}
+        className="text-hero-light"
+        style={{ ...family('hero-light'), color: 'var(--color-text-primary)' }}
       />
       <TypeRow
         token="type/h1"
-        specs="Inter 700 · 48px · −0.01em"
+        specs="Inter 700 · 48px · 56px · -0.01em"
         preview="Page title"
-        style={{ fontFamily: '"Inter"', fontSize: '36px', fontWeight: 700, color: '#111', letterSpacing: '-0.01em', lineHeight: 1.15 }}
+        className="text-h1"
+        style={{ ...family('h1'), color: 'var(--color-text-primary)' }}
       />
       <TypeRow
         token="type/h2"
-        specs="Inter 600 · 32px · 0"
+        specs="Inter 600 · 32px · 40px · 0"
         preview="Section header"
-        style={{ fontFamily: '"Inter"', fontSize: '28px', fontWeight: 600, color: '#111', lineHeight: 1.25 }}
+        className="text-h2"
+        style={{ ...family('h2'), color: 'var(--color-text-primary)' }}
       />
       <TypeRow
         token="type/h3"
-        specs="Inter 600 · 20px · 0"
+        specs="Inter 600 · 20px · 28px · 0"
         preview="Card title"
-        style={{ fontFamily: '"Inter"', fontSize: '20px', fontWeight: 600, color: '#111', lineHeight: 1.4 }}
+        className="text-h3"
+        style={{ ...family('h3'), color: 'var(--color-text-primary)' }}
+      />
+      <TypeRow
+        token="type/h4"
+        specs="Inter 600 · 24px · normal · 0"
+        preview="Subsection"
+        className="text-h4"
+        style={{ ...family('h4'), color: 'var(--color-text-primary)' }}
       />
       <TypeRow
         token="type/body-lg"
-        specs="Inter 400 · 18px · 0"
+        specs="Inter 400 · 18px · 28px · 0"
         preview="Case study body text — used for longer content sections."
-        style={{ fontFamily: '"Inter"', fontSize: '18px', fontWeight: 400, color: '#111', lineHeight: 1.55 }}
+        className="text-body-lg"
+        style={{ ...family('body-lg'), color: 'var(--color-text-primary)' }}
       />
       <TypeRow
         token="type/body"
-        specs="Inter 400 · 16px · 0"
+        specs="Inter 400 · 16px · 24px · 0"
         preview="Standard body text — used across all sections of the portfolio."
-        style={{ fontFamily: '"Inter"', fontSize: '16px', fontWeight: 400, color: '#111', lineHeight: 1.5 }}
-      />
-      <TypeRow
-        token="type/section-label"
-        specs="Fira Code 500 · 13px · +0.08em"
-        preview="01 / Selected work"
-        style={{ fontFamily: '"Fira Code"', fontSize: '13px', fontWeight: 500, color: '#111', letterSpacing: '0.08em' }}
+        className="text-body"
+        style={{ ...family('body'), color: 'var(--color-text-primary)' }}
       />
       <TypeRow
         token="type/label"
-        specs="Fira Code 400 · 14px · 0"
+        specs="Fira Code 400 · 14px · 20px · 0"
         preview="[UX Strategy_] [AI Agent_]"
-        style={{ fontFamily: '"Fira Code"', fontSize: '14px', fontWeight: 400, color: '#111' }}
+        className="text-label"
+        style={{ ...family('label'), color: 'var(--color-text-primary)' }}
+      />
+      <TypeRow
+        token="type/section-label"
+        specs="Fira Code 500 · 13px · 20px · 0.08em"
+        preview="01 / Selected work"
+        className="text-section-label"
+        style={{ ...family('section-label'), color: 'var(--color-text-primary)' }}
       />
       <TypeRow
         token="type/caption"
-        specs="Inter 400 · 13px · 0"
+        specs="Inter 400 · 13px · 20px · 0"
         preview="Dates, secondary info"
-        style={{ fontFamily: '"Inter"', fontSize: '13px', fontWeight: 400, color: '#111' }}
+        className="text-caption"
+        style={{ ...family('caption'), color: 'var(--color-text-primary)' }}
       />
       <TypeRow
         token="type/mark"
-        specs="Fira Code 500 · 16px · 0"
+        specs="Fira Code 500 · 16px · 24px · 0"
         preview="DL_"
-        style={{ fontFamily: '"Fira Code"', fontSize: '16px', fontWeight: 500, color: '#111' }}
+        className="text-mark"
+        style={{ ...family('mark'), color: 'var(--color-text-primary)' }}
+      />
+      <TypeRow
+        token="type/heading-fira"
+        specs="Fira Code 400 · 48px · 115% · -0.01em"
+        preview="Project title"
+        className="text-heading-fira"
+        style={{ ...family('heading-fira'), color: 'var(--color-text-heading-fira)' }}
       />
     </div>
   ),

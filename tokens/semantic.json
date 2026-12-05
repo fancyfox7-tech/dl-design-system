@@ -2,11 +2,19 @@
   "color": {
     "bg": {
       "default": { "$value": "{primitive.white}", "$type": "color", "$description": "Page background" },
-      "hover": { "$value": "rgba(166,61,31,0.06)", "$type": "color", "$description": "Interactive card hover tint" }
+      "hover": { "$value": "rgba(166,61,31,0.06)", "$type": "color", "$description": "Interactive card hover tint" },
+      "inverse": { "$value": "{primitive.black}", "$type": "color", "$description": "Inverse background. Aliases primitive black" },
+      "disabled": { "$value": "{primitive.gray-100}", "$type": "color", "$description": "Disabled background. Aliases primitive gray-100, same value as surface" }
     },
     "text": {
       "primary": { "$value": "{primitive.black}", "$type": "color", "$description": "All text — never muted" },
-      "hover": { "$value": "{primitive.terracotta-140}", "$type": "color", "$description": "Nav links on hover" }
+      "hover": { "$value": "{primitive.terracotta-140}", "$type": "color", "$description": "Nav links on hover" },
+      "secondary": { "$value": "rgba(0,0,0,0.70)", "$type": "color", "$description": "Secondary text" },
+      "tertiary": { "$value": "rgba(0,0,0,0.55)", "$type": "color", "$description": "Tertiary text" },
+      "heading-fira": { "$value": "{primitive.black}", "$type": "color", "$description": "Fira headings. Aliases primitive black, same value as text primary" },
+      "inverse": { "$value": "{primitive.white}", "$type": "color", "$description": "Text on inverse backgrounds. Aliases primitive white" },
+      "disabled": { "$value": "rgba(0,0,0,0.35)", "$type": "color", "$description": "Disabled text" },
+      "placeholder": { "$value": "rgba(0,0,0,0.35)", "$type": "color", "$description": "Placeholder text. Same alpha as disabled, separate Figma token" }
     },
     "surface": {
       "default": { "$value": "{primitive.gray-100}", "$type": "color", "$description": "Card backgrounds" }
@@ -28,7 +36,12 @@
       "error": { "$value": "{primitive.red-100}", "$type": "color", "$description": "Error" },
       "error-bg": { "$value": "rgba(139,26,26,0.08)", "$type": "color", "$description": "Error background" },
       "info": { "$value": "{primitive.blue-100}", "$type": "color", "$description": "Informational" },
-      "info-bg": { "$value": "rgba(45,74,122,0.08)", "$type": "color", "$description": "Info background" }
+      "info-bg": { "$value": "rgba(45,74,122,0.08)", "$type": "color", "$description": "Info background" },
+      "success-subtle": { "$value": "#E5F5EB", "$type": "color", "$description": "Success subtle background" },
+      "warning-subtle": { "$value": "#FAF2DE", "$type": "color", "$description": "Warning subtle background" },
+      "error-subtle": { "$value": "#FAE8E8", "$type": "color", "$description": "Error subtle background" },
+      "info-subtle": { "$value": "#E5EDFA", "$type": "color", "$description": "Info subtle background" },
+      "warning-text": { "$value": "#73590D", "$type": "color", "$description": "Warning text" }
     }
   },
   "spacing": {
@@ -63,7 +76,9 @@
     },
     "input": {
       "default": { "$value": "{radius.md}", "$type": "dimension", "$description": "Input fields" }
-    }
+    },
+    "image": { "$value": "{radius.md}", "$type": "dimension", "$description": "Images. Aliases radius/md, same 8px as input" },
+    "portrait": { "$value": "{radius.full}", "$type": "dimension", "$description": "Portraits. Aliases radius/full, same 999px as button and tag" }
   },
   "elevation": {
     "flat": { "$value": "none", "$type": "shadow", "$description": "DL_ default" },
@@ -71,5 +86,98 @@
     "modal": { "$value": "{shadow.lg}", "$type": "shadow", "$description": "Modals" },
     "card-hover": { "$value": "{shadow.card-hover}", "$type": "shadow", "$description": "Card hover" },
     "focus": { "$value": "{shadow.focus}", "$type": "shadow", "$description": "Focus ring" }
+  },
+  "type": {
+    "heroBold": {
+      "fontFamily": { "$value": "Inter", "$type": "fontFamily", "$description": "type/hero-bold" },
+      "fontWeight": { "$value": "800", "$type": "fontWeight", "$description": "type/hero-bold" },
+      "fontSize": { "$value": "80px", "$type": "fontSize", "$description": "type/hero-bold" },
+      "lineHeight": { "$value": "88px", "$type": "dimension", "$description": "type/hero-bold" },
+      "letterSpacing": { "$value": "-0.03em", "$type": "dimension", "$description": "type/hero-bold" }
+    },
+    "heroLight": {
+      "fontFamily": { "$value": "Inter", "$type": "fontFamily", "$description": "type/hero-light" },
+      "fontWeight": { "$value": "400", "$type": "fontWeight", "$description": "type/hero-light" },
+      "fontSize": { "$value": "72px", "$type": "fontSize", "$description": "type/hero-light" },
+      "lineHeight": { "$value": "80px", "$type": "dimension", "$description": "type/hero-light" },
+      "letterSpacing": { "$value": "-0.02em", "$type": "dimension", "$description": "type/hero-light" }
+    },
+    "h1": {
+      "fontFamily": { "$value": "Inter", "$type": "fontFamily", "$description": "type/h1" },
+      "fontWeight": { "$value": "700", "$type": "fontWeight", "$description": "type/h1" },
+      "fontSize": { "$value": "48px", "$type": "fontSize", "$description": "type/h1" },
+      "lineHeight": { "$value": "56px", "$type": "dimension", "$description": "type/h1" },
+      "letterSpacing": { "$value": "-0.01em", "$type": "dimension", "$description": "type/h1" }
+    },
+    "h2": {
+      "fontFamily": { "$value": "Inter", "$type": "fontFamily", "$description": "type/h2" },
+      "fontWeight": { "$value": "600", "$type": "fontWeight", "$description": "type/h2" },
+      "fontSize": { "$value": "32px", "$type": "fontSize", "$description": "type/h2" },
+      "lineHeight": { "$value": "40px", "$type": "dimension", "$description": "type/h2" },
+      "letterSpacing": { "$value": "0", "$type": "dimension", "$description": "type/h2" }
+    },
+    "h3": {
+      "fontFamily": { "$value": "Inter", "$type": "fontFamily", "$description": "type/h3" },
+      "fontWeight": { "$value": "600", "$type": "fontWeight", "$description": "type/h3" },
+      "fontSize": { "$value": "20px", "$type": "fontSize", "$description": "type/h3" },
+      "lineHeight": { "$value": "28px", "$type": "dimension", "$description": "type/h3" },
+      "letterSpacing": { "$value": "0", "$type": "dimension", "$description": "type/h3" }
+    },
+    "h4": {
+      "fontFamily": { "$value": "Inter", "$type": "fontFamily", "$description": "type/h4" },
+      "fontWeight": { "$value": "600", "$type": "fontWeight", "$description": "type/h4" },
+      "fontSize": { "$value": "24px", "$type": "fontSize", "$description": "type/h4" },
+      "lineHeight": { "$value": "normal", "$type": "dimension", "$description": "type/h4. Figma line-height AUTO" },
+      "letterSpacing": { "$value": "0", "$type": "dimension", "$description": "type/h4" }
+    },
+    "bodyLg": {
+      "fontFamily": { "$value": "Inter", "$type": "fontFamily", "$description": "type/body-lg" },
+      "fontWeight": { "$value": "400", "$type": "fontWeight", "$description": "type/body-lg" },
+      "fontSize": { "$value": "18px", "$type": "fontSize", "$description": "type/body-lg" },
+      "lineHeight": { "$value": "28px", "$type": "dimension", "$description": "type/body-lg" },
+      "letterSpacing": { "$value": "0", "$type": "dimension", "$description": "type/body-lg" }
+    },
+    "body": {
+      "fontFamily": { "$value": "Inter", "$type": "fontFamily", "$description": "type/body" },
+      "fontWeight": { "$value": "400", "$type": "fontWeight", "$description": "type/body" },
+      "fontSize": { "$value": "16px", "$type": "fontSize", "$description": "type/body" },
+      "lineHeight": { "$value": "24px", "$type": "dimension", "$description": "type/body" },
+      "letterSpacing": { "$value": "0", "$type": "dimension", "$description": "type/body" }
+    },
+    "label": {
+      "fontFamily": { "$value": "Fira Code", "$type": "fontFamily", "$description": "type/label" },
+      "fontWeight": { "$value": "400", "$type": "fontWeight", "$description": "type/label" },
+      "fontSize": { "$value": "14px", "$type": "fontSize", "$description": "type/label" },
+      "lineHeight": { "$value": "20px", "$type": "dimension", "$description": "type/label" },
+      "letterSpacing": { "$value": "0", "$type": "dimension", "$description": "type/label" }
+    },
+    "sectionLabel": {
+      "fontFamily": { "$value": "Fira Code", "$type": "fontFamily", "$description": "type/section-label" },
+      "fontWeight": { "$value": "500", "$type": "fontWeight", "$description": "type/section-label" },
+      "fontSize": { "$value": "13px", "$type": "fontSize", "$description": "type/section-label" },
+      "lineHeight": { "$value": "20px", "$type": "dimension", "$description": "type/section-label" },
+      "letterSpacing": { "$value": "0.08em", "$type": "dimension", "$description": "type/section-label" }
+    },
+    "caption": {
+      "fontFamily": { "$value": "Inter", "$type": "fontFamily", "$description": "type/caption" },
+      "fontWeight": { "$value": "400", "$type": "fontWeight", "$description": "type/caption" },
+      "fontSize": { "$value": "13px", "$type": "fontSize", "$description": "type/caption" },
+      "lineHeight": { "$value": "20px", "$type": "dimension", "$description": "type/caption" },
+      "letterSpacing": { "$value": "0", "$type": "dimension", "$description": "type/caption" }
+    },
+    "mark": {
+      "fontFamily": { "$value": "Fira Code", "$type": "fontFamily", "$description": "type/mark" },
+      "fontWeight": { "$value": "500", "$type": "fontWeight", "$description": "type/mark" },
+      "fontSize": { "$value": "16px", "$type": "fontSize", "$description": "type/mark" },
+      "lineHeight": { "$value": "24px", "$type": "dimension", "$description": "type/mark" },
+      "letterSpacing": { "$value": "0", "$type": "dimension", "$description": "type/mark" }
+    },
+    "headingFira": {
+      "fontFamily": { "$value": "Fira Code", "$type": "fontFamily", "$description": "type/heading-fira" },
+      "fontWeight": { "$value": "400", "$type": "fontWeight", "$description": "type/heading-fira" },
+      "fontSize": { "$value": "48px", "$type": "fontSize", "$description": "type/heading-fira" },
+      "lineHeight": { "$value": "115%", "$type": "dimension", "$description": "type/heading-fira" },
+      "letterSpacing": { "$value": "-0.01em", "$type": "dimension", "$description": "type/heading-fira" }
+    }
   }
 }

@@ -40,18 +40,98 @@
   --duration-moderate: 300ms; /** Modals, panels */
   --duration-slow: 500ms; /** Page transitions */
   --color-bg-hover: rgba(166, 61, 31, 0.06); /** Interactive card hover tint */
+  --color-text-secondary: rgba(0, 0, 0, 0.7); /** Secondary text */
+  --color-text-tertiary: rgba(0, 0, 0, 0.55); /** Tertiary text */
+  --color-text-disabled: rgba(0, 0, 0, 0.35); /** Disabled text */
+  --color-text-placeholder: rgba(0, 0, 0, 0.35); /** Placeholder text. Same alpha as disabled, separate Figma token */
   --color-feedback-success-bg: rgba(45, 106, 79, 0.08); /** Success background */
   --color-feedback-warning-bg: rgba(146, 113, 26, 0.08); /** Warning background */
   --color-feedback-error-bg: rgba(139, 26, 26, 0.08); /** Error background */
   --color-feedback-info-bg: rgba(45, 74, 122, 0.08); /** Info background */
+  --color-feedback-success-subtle: #e5f5eb; /** Success subtle background */
+  --color-feedback-warning-subtle: #faf2de; /** Warning subtle background */
+  --color-feedback-error-subtle: #fae8e8; /** Error subtle background */
+  --color-feedback-info-subtle: #e5edfa; /** Info subtle background */
+  --color-feedback-warning-text: #73590d; /** Warning text */
   --elevation-flat: none; /** DL_ default */
+  --type-hero-bold-font-family: Inter; /** type/hero-bold */
+  --type-hero-bold-font-weight: 800; /** type/hero-bold */
+  --type-hero-bold-font-size: 80px; /** type/hero-bold */
+  --type-hero-bold-line-height: 88px; /** type/hero-bold */
+  --type-hero-bold-letter-spacing: -0.03em; /** type/hero-bold */
+  --type-hero-light-font-family: Inter; /** type/hero-light */
+  --type-hero-light-font-weight: 400; /** type/hero-light */
+  --type-hero-light-font-size: 72px; /** type/hero-light */
+  --type-hero-light-line-height: 80px; /** type/hero-light */
+  --type-hero-light-letter-spacing: -0.02em; /** type/hero-light */
+  --type-h1-font-family: Inter; /** type/h1 */
+  --type-h1-font-weight: 700; /** type/h1 */
+  --type-h1-font-size: 48px; /** type/h1 */
+  --type-h1-line-height: 56px; /** type/h1 */
+  --type-h1-letter-spacing: -0.01em; /** type/h1 */
+  --type-h2-font-family: Inter; /** type/h2 */
+  --type-h2-font-weight: 600; /** type/h2 */
+  --type-h2-font-size: 32px; /** type/h2 */
+  --type-h2-line-height: 40px; /** type/h2 */
+  --type-h2-letter-spacing: 0; /** type/h2 */
+  --type-h3-font-family: Inter; /** type/h3 */
+  --type-h3-font-weight: 600; /** type/h3 */
+  --type-h3-font-size: 20px; /** type/h3 */
+  --type-h3-line-height: 28px; /** type/h3 */
+  --type-h3-letter-spacing: 0; /** type/h3 */
+  --type-h4-font-family: Inter; /** type/h4 */
+  --type-h4-font-weight: 600; /** type/h4 */
+  --type-h4-font-size: 24px; /** type/h4 */
+  --type-h4-line-height: normal; /** type/h4. Figma line-height AUTO */
+  --type-h4-letter-spacing: 0; /** type/h4 */
+  --type-body-lg-font-family: Inter; /** type/body-lg */
+  --type-body-lg-font-weight: 400; /** type/body-lg */
+  --type-body-lg-font-size: 18px; /** type/body-lg */
+  --type-body-lg-line-height: 28px; /** type/body-lg */
+  --type-body-lg-letter-spacing: 0; /** type/body-lg */
+  --type-body-font-family: Inter; /** type/body */
+  --type-body-font-weight: 400; /** type/body */
+  --type-body-font-size: 16px; /** type/body */
+  --type-body-line-height: 24px; /** type/body */
+  --type-body-letter-spacing: 0; /** type/body */
+  --type-label-font-family: 'Fira Code'; /** type/label */
+  --type-label-font-weight: 400; /** type/label */
+  --type-label-font-size: 14px; /** type/label */
+  --type-label-line-height: 20px; /** type/label */
+  --type-label-letter-spacing: 0; /** type/label */
+  --type-section-label-font-family: 'Fira Code'; /** type/section-label */
+  --type-section-label-font-weight: 500; /** type/section-label */
+  --type-section-label-font-size: 13px; /** type/section-label */
+  --type-section-label-line-height: 20px; /** type/section-label */
+  --type-section-label-letter-spacing: 0.08em; /** type/section-label */
+  --type-caption-font-family: Inter; /** type/caption */
+  --type-caption-font-weight: 400; /** type/caption */
+  --type-caption-font-size: 13px; /** type/caption */
+  --type-caption-line-height: 20px; /** type/caption */
+  --type-caption-letter-spacing: 0; /** type/caption */
+  --type-mark-font-family: 'Fira Code'; /** type/mark */
+  --type-mark-font-weight: 500; /** type/mark */
+  --type-mark-font-size: 16px; /** type/mark */
+  --type-mark-line-height: 24px; /** type/mark */
+  --type-mark-letter-spacing: 0; /** type/mark */
+  --type-heading-fira-font-family: 'Fira Code'; /** type/heading-fira */
+  --type-heading-fira-font-weight: 400; /** type/heading-fira */
+  --type-heading-fira-font-size: 48px; /** type/heading-fira */
+  --type-heading-fira-line-height: 115%; /** type/heading-fira */
+  --type-heading-fira-letter-spacing: -0.01em; /** type/heading-fira */
   --radius-button-default: var(--radius-full); /** Pill buttons — locked */
   --radius-card-default: var(--radius-lg); /** Card corners */
   --radius-tag-default: var(--radius-full); /** Tag pills */
   --radius-input-default: var(--radius-md); /** Input fields */
+  --radius-image: var(--radius-md); /** Images. Aliases radius/md, same 8px as input */
+  --radius-portrait: var(--radius-full); /** Portraits. Aliases radius/full, same 999px as button and tag */
   --color-bg-default: var(--primitive-white); /** Page background */
+  --color-bg-inverse: var(--primitive-black); /** Inverse background. Aliases primitive black */
+  --color-bg-disabled: var(--primitive-gray-100); /** Disabled background. Aliases primitive gray-100, same value as surface */
   --color-text-primary: var(--primitive-black); /** All text — never muted */
   --color-text-hover: var(--primitive-terracotta-140); /** Nav links on hover */
+  --color-text-heading-fira: var(--primitive-black); /** Fira headings. Aliases primitive black, same value as text primary */
+  --color-text-inverse: var(--primitive-white); /** Text on inverse backgrounds. Aliases primitive white */
   --color-surface-default: var(--primitive-gray-100); /** Card backgrounds */
   --color-border-default: var(--primitive-border-default); /** Dividers, card borders */
   --color-border-hover: var(--primitive-terracotta-100); /** Card bottom border on hover */
