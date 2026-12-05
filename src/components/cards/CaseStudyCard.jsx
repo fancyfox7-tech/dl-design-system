@@ -2,7 +2,7 @@
  * DL_ CaseStudyCard Component
  *
  * Brand rules:
- * - White bg, border-default stroke, radius-lg corners
+ * - White bg, border-default stroke, radius/card/default (16px) corners
  * - Default: image grayscale. Hover: image goes full color + card shadow + terracotta bottom border
  * - Terracotta only appears on hover — never in the default state
  * - Whole card is a single link — no nested interactive elements besides it

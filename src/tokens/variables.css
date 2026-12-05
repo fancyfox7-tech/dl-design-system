@@ -45,10 +45,10 @@
   --color-feedback-error-bg: rgba(139, 26, 26, 0.08); /** Error background */
   --color-feedback-info-bg: rgba(45, 74, 122, 0.08); /** Info background */
   --elevation-flat: none; /** DL_ default */
-  --radius-button: var(--radius-full); /** Pill buttons — locked */
-  --radius-card: var(--radius-lg); /** Card corners */
-  --radius-tag: var(--radius-full); /** Tag pills */
-  --radius-input: var(--radius-md); /** Input fields */
+  --radius-button-default: var(--radius-full); /** Pill buttons — locked */
+  --radius-card-default: var(--radius-lg); /** Card corners */
+  --radius-tag-default: var(--radius-full); /** Tag pills */
+  --radius-input-default: var(--radius-md); /** Input fields */
   --color-bg-default: var(--primitive-white); /** Page background */
   --color-text-primary: var(--primitive-black); /** All text — never muted */
   --color-text-hover: var(--primitive-terracotta-140); /** Nav links on hover */
@@ -78,4 +78,9 @@
   --elevation-modal: var(--shadow-lg); /** Modals */
   --elevation-card-hover: var(--shadow-card-hover); /** Card hover */
   --elevation-focus: var(--shadow-focus); /** Focus ring */
+
+  --radius-button: var(--radius-button-default); /** Alias of radius/button/default */
+  --radius-card: var(--radius-card-default); /** Alias of radius/card/default */
+  --radius-tag: var(--radius-tag-default); /** Alias of radius/tag/default */
+  --radius-input: var(--radius-input-default); /** Alias of radius/input/default */
 }

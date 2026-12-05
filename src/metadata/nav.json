@@ -1,7 +1,7 @@
 {
   "id": "nav",
   "name": "Nav",
-  "description": "Top navigation bar. DL_ mark on the left, page links centered, Download CV button on the right. Sticky at page top across all pages.",
+  "description": "Top navigation bar, 68px tall. DL_ mark on the left, page links centered, Download CV button on the right. Sits at the top of the page and scrolls with the content.",
   "category": "layout",
   "path": "src/components/layout/Nav.jsx",
   "storybook": "stories/layout/Nav.stories.jsx",
@@ -43,7 +43,7 @@
   ],
 
   "usage_guidelines": {
-    "placement": "Full-width at the top of every page. Sticky on scroll.",
+    "placement": "Full-width at the top of every page. Height is 68px. Scrolls with the page.",
     "activeLink": "Set to whichever page is currently rendered so the visitor has a location cue."
   },
 

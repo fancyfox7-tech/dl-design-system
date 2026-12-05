@@ -28,7 +28,7 @@
     "color.text.primary",
     "color.border.default",
     "color.accent.default",
-    "radius.tag",
+    "radius.tag.default",
     "space.4",
     "space.1"
   ],

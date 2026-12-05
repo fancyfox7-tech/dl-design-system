@@ -20,10 +20,10 @@ export default {
         sans: ['"Inter"', 'sans-serif'],
       },
       borderRadius: {
-        button: 'var(--radius-button)',
-        card:   'var(--radius-card)',
-        tag:    'var(--radius-tag)',
-        input:  'var(--radius-input)',
+        button: 'var(--radius-button-default)',
+        card:   'var(--radius-card-default)',
+        tag:    'var(--radius-tag-default)',
+        input:  'var(--radius-input-default)',
       },
       spacing: {
         'inline-xs': 'var(--spacing-inline-xs)',
