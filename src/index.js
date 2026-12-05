@@ -1,5 +1,6 @@
 // DL_ Design System — Component exports
 // Import from this file: import { Button } from 'dl-design-system'
+import './tokens/globals.css';
 
 export { default as Button } from './components/primitives/Button';
 export { default as Tag } from './components/primitives/Tag';
