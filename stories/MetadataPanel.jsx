@@ -37,7 +37,7 @@ const Tag = ({ children }) => (
       color: 'var(--color-text-primary)',
       background: 'var(--color-surface-default)',
       border: '1px solid var(--color-border-default)',
-      borderRadius: 'var(--radius-tag)',
+      borderRadius: 'var(--radius-tag-default)',
       padding: '3px 10px',
       display: 'inline-block',
       marginRight: '8px',

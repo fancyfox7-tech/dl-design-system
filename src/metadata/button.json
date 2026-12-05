@@ -1,7 +1,7 @@
 {
   "id": "button",
   "name": "Button",
-  "description": "Pill-shaped CTA component. All buttons use border-radius 999px — never square, never 8px rounded. Primary for main actions, Outline for secondary, Ghost for tertiary/navigation.",
+  "description": "Pill-shaped CTA component. All buttons use border-radius 999px — never square, never 8px rounded. Primary for main actions, Outline for secondary, Ghost for tertiary/navigation. The code prop variant stays lowercase and maps to the Figma property Type: primary is Primary, outline is Outline, ghost is Ghost.",
   "category": "primitives",
   "path": "src/components/primitives/Button.jsx",
   "storybook": "stories/primitives/Button.stories.jsx",
@@ -11,7 +11,7 @@
       "type": "enum",
       "values": ["primary", "outline", "ghost"],
       "default": "primary",
-      "description": "Visual style. Primary: solid black fill, white text. Outline: border only. Ghost: text with trailing arrow."
+      "description": "Visual style. Maps to the Figma property Type (Title Case). Code values stay lowercase: primary (Figma Primary), outline (Figma Outline), ghost (Figma Ghost). Primary: solid black fill, white text. Outline: border only. Ghost: text with trailing arrow."
     },
     "size": {
       "type": "enum",
@@ -37,7 +37,7 @@
 
   "states": {
     "default": "Base appearance",
-    "hover": "Primary: terracotta-140 bg. Outline: terracotta border + text. Ghost: terracotta text.",
+    "hover": "Primary: terracotta-100 bg. Outline: terracotta-100 border + text. Ghost: terracotta-100 text.",
     "focus": "2px focus ring via box-shadow",
     "pressed": "Primary: terracotta-60 bg. Outline: terracotta-60 border + text.",
     "disabled": "40% opacity, cursor-not-allowed"
@@ -46,10 +46,9 @@
   "tokens_used": [
     "color.text.primary",
     "color.accent.default",
-    "color.accent.hover",
     "color.accent.pressed",
     "color.border.default",
-    "radius.button",
+    "radius.button.default",
     "spacing.inline.md",
     "spacing.stack.xs",
     "elevation.focus"

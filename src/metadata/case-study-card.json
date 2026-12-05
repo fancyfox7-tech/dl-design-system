@@ -47,8 +47,8 @@
     "color.border.hover",
     "color.surface.default",
     "color.bg.default",
-    "radius.card",
-    "radius.tag",
+    "radius.card.default",
+    "radius.tag.default",
     "elevation.card-hover",
     "spacing.stack.md",
     "spacing.stack.xs"
@@ -58,7 +58,7 @@
     "Never show the terracotta bottom border in the default (non-hover) state",
     "Never nest another link, button, or interactive element inside the card — the whole card is one link",
     "Never skip the grayscale-to-color hover transition on the image",
-    "Never use square corners — radius.card (16px) only"
+    "Never use square corners — radius.card.default (16px) only"
   ],
 
   "usage_guidelines": {

@@ -11,7 +11,7 @@ export default {
     docs: {
       description: {
         component:
-          'DL_ Button — pill-shaped only (999px radius). Three variants: Primary (solid fill), Outline (border only), Ghost (text + arrow). Terracotta accent on hover. Never square corners. See the Guidelines story below for full usage rules and anti-patterns.',
+          'DL_ Button — pill-shaped only (999px radius). Three variants: Primary (solid fill), Outline (border only), Ghost (text + arrow). Primary hover uses terracotta-100. Never square corners.\n\nFigma property `Type` (Title Case) maps to the code prop `variant` (lowercase). The code API stays `variant`.\n\n| Figma Type | variant |\n| --- | --- |\n| Primary | primary |\n| Outline | outline |\n| Ghost | ghost |\n\nSee the Guidelines story below for full usage rules and anti-patterns.',
       },
     },
   },
@@ -19,7 +19,8 @@ export default {
     variant: {
       control: 'select',
       options: ['primary', 'outline', 'ghost'],
-      description: 'Visual style variant',
+      description:
+        'Code prop. Maps to the Figma property Type: Primary → primary, Outline → outline, Ghost → ghost. Title Case stays in Figma; this prop stays lowercase.',
     },
     size: {
       control: 'select',

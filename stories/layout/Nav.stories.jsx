@@ -11,7 +11,7 @@ export default {
     docs: {
       description: {
         component:
-          'DL_ Nav — DL_ mark, centered links, Download CV button. Active link in terracotta-100, hover in terracotta-140. See the Guidelines story for full rules.',
+          'DL_ Nav — 68px tall. DL_ mark, centered links, Download CV button. Scrolls with the page. Active link in terracotta-100, hover in terracotta-140. See the Guidelines story for full rules.',
       },
     },
   },

@@ -52,10 +52,18 @@
     }
   },
   "radius": {
-    "button": { "$value": "{radius.full}", "$type": "dimension", "$description": "Pill buttons — locked" },
-    "card": { "$value": "{radius.lg}", "$type": "dimension", "$description": "Card corners" },
-    "tag": { "$value": "{radius.full}", "$type": "dimension", "$description": "Tag pills" },
-    "input": { "$value": "{radius.md}", "$type": "dimension", "$description": "Input fields" }
+    "button": {
+      "default": { "$value": "{radius.full}", "$type": "dimension", "$description": "Pill buttons — locked" }
+    },
+    "card": {
+      "default": { "$value": "{radius.lg}", "$type": "dimension", "$description": "Card corners" }
+    },
+    "tag": {
+      "default": { "$value": "{radius.full}", "$type": "dimension", "$description": "Tag pills" }
+    },
+    "input": {
+      "default": { "$value": "{radius.md}", "$type": "dimension", "$description": "Input fields" }
+    }
   },
   "elevation": {
     "flat": { "$value": "none", "$type": "shadow", "$description": "DL_ default" },

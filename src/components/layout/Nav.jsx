@@ -2,7 +2,8 @@
  * DL_ Nav Component
  *
  * Brand rules:
- * - Fira Code for mark and links, sticky at page top
+ * - Fira Code for mark and links
+ * - 68px tall, scrolls with the page
  * - Active link (current page) shown in terracotta-100, others black
  * - Hovered link shows terracotta-140 — active link keeps terracotta-100 even on hover
  * - "Download CV" is an outline button, small size
@@ -21,7 +22,7 @@ const links = ['Work', 'Process', 'About', 'Articles', 'Contact'];
  * @param {string} props.className - Additional CSS classes
  */
 export default function Nav({ activeLink = 'Work', cvHref = '#', className = '' }) {
-  const classes = ['bg-bg flex items-center justify-between px-[var(--space-8)] py-[var(--space-4)]', className]
+  const classes = ['bg-bg flex h-[68px] items-center justify-between px-[var(--space-8)]', className]
     .filter(Boolean)
     .join(' ');
 
