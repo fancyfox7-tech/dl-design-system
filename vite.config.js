@@ -20,9 +20,9 @@ export default defineConfig(
         build: {
           lib: {
             entry,
-            name: 'DLDesignSystem',
             formats: ['es'],
-            fileName: 'dl-design-system',
+            fileName: 'index',
+            cssFileName: 'styles',
           },
           rollupOptions: {
             external: ['react', 'react-dom', 'react/jsx-runtime'],

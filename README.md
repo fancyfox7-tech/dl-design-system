@@ -14,6 +14,38 @@ npm run tokens:build   # generates CSS variables from tokens
 npm run dev            # starts Storybook at localhost:6006
 ```
 
+## Use in another project
+
+The app needs React 18. One stylesheet ships the tokens and the component classes, so the app does not need Tailwind.
+
+```bash
+npm install github:fancyfox7-tech/dl-design-system
+```
+
+```jsx
+import 'dl-design-system/styles.css';
+import { Nav, Section, CaseStudyCard, Button, Tag, Footer } from 'dl-design-system';
+
+export default function Page() {
+  return (
+    <>
+      <Nav />
+      <Section>
+        <CaseStudyCard
+          index="01"
+          title="Project · context"
+          summary="One line."
+          tags={['Research']}
+        />
+        <Button>Get in touch</Button>
+        <Tag>Design</Tag>
+      </Section>
+      <Footer />
+    </>
+  );
+}
+```
+
 ## Structure
 
 ```
